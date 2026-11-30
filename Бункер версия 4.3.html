@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111816">
+<title>БУНКЕР — игра для компании</title>
+<style>
+:root{
+  --bg:#101714;--bg-grad:radial-gradient(ellipse at 50% -15%,#314438 0%,var(--bg) 54%);
+  --panel-top:rgba(34,47,40,.96);--panel-bot:rgba(24,34,29,.98);
+  --panel2:#202d27;--line:#34453d;--text:#f0f3ec;--muted:#a8b5ab;
+  --accent:#d6b36a;--accent-ink:#1a1c14;--accent2:#a5bd8b;--danger:#d47769;
+  --shown-bg:#1c2e28;--shown-border:#6ea88c;
+  --input-bg:#111a15;--input-border:#46564c;--shadow:0 14px 40px rgba(0,0,0,.25)
+}
+body[data-theme="alert"]{
+  --bg:#181110;--bg-grad:radial-gradient(ellipse at 50% -15%,#4d2822 0%,var(--bg) 56%);
+  --panel-top:rgba(54,32,28,.96);--panel-bot:rgba(33,21,19,.98);
+  --panel2:#2d1d1a;--line:#52342e;--text:#f7efec;--muted:#c4aba4;
+  --accent:#e39b5b;--accent-ink:#21140d;--accent2:#e0b579;--danger:#eb6b56;
+  --shown-bg:#2e241b;--shown-border:#c98a4b;
+  --input-bg:#1c1210;--input-border:#66423a
+}
+body[data-theme="cryo"]{
+  --bg:#0e151a;--bg-grad:radial-gradient(ellipse at 50% -15%,#243b4a 0%,var(--bg) 55%);
+  --panel-top:rgba(25,40,50,.96);--panel-bot:rgba(17,28,36,.98);
+  --panel2:#1b2c38;--line:#2e4657;--text:#edf4f8;--muted:#9fb4c2;
+  --accent:#7ec8e3;--accent-ink:#0c1921;--accent2:#9ad9c8;--danger:#df7d7d;
+  --shown-bg:#172d38;--shown-border:#63b3c9;
+  --input-bg:#0f181f;--input-border:#3d5b70
+}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg-grad);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:0 auto;padding:18px 16px calc(32px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 22px;flex-wrap:wrap}.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--panel2);font-size:20px;color:var(--accent)}.brand h1{font-size:16px;letter-spacing:.14em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;margin-top:2px}.eyebrow{font-size:10px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero{margin-bottom:20px}.hero h2{font-size:clamp(27px,6vw,38px);line-height:1.06;margin:8px 0 10px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}.panel{background:linear-gradient(150deg,var(--panel-top),var(--panel-bot));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:14px 0}.panel h3{font-size:16px;margin:0 0 14px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.timer-input,.name-input{width:100%;background:var(--input-bg);color:var(--text);border:1px solid var(--input-border);border-radius:11px;padding:12px 13px;outline:none;min-height:46px}.field input:focus,.field select:focus,.timer-input:focus,.name-input:focus{border-color:var(--accent)}.field small{font-size:11px;color:var(--muted);line-height:1.4}.wide{grid-column:1/-1}.btn{border:0;border-radius:12px;padding:14px 17px;font-weight:800;letter-spacing:.01em;transition:transform .12s,filter .12s}.btn:disabled{opacity:.42;cursor:not-allowed}.btn.sm{padding:8px 11px;font-size:12px;border-radius:10px}.btn:active:not(:disabled){transform:scale(.985)}.primary{background:var(--accent);color:var(--accent-ink)}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.danger{background:rgba(212,119,105,.18);color:var(--text);border:1px solid var(--danger)}.hardcore{background:linear-gradient(135deg,#991f14,#470c07);color:#fff2ef;border:1px solid #ff6854;letter-spacing:.04em;text-transform:uppercase}.success-btn{background:rgba(165,189,139,.22);color:var(--text);border:1px solid var(--accent2)}.full{width:100%;margin-top:14px}.muted{color:var(--muted)}.hint{background:rgba(214,179,106,.09);border:1px solid rgba(214,179,106,.25);border-radius:13px;padding:12px 14px;color:var(--text);font-size:12px;line-height:1.5;margin-top:14px}.hidden{display:none!important}.nav{display:flex;gap:6px;background:var(--input-bg);border:1px solid var(--line);padding:5px;border-radius:14px;margin:0 0 16px;flex-wrap:wrap}.nav button{flex:1;min-width:82px;border:0;color:var(--muted);background:transparent;padding:11px 8px;border-radius:10px;font-size:12px;font-weight:750}.nav button.main-nav-btn{flex:1.45;background:var(--accent);color:var(--accent-ink);font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.22)}.nav button.main-nav-btn:not(.active){opacity:.88}.nav button.active:not(.main-nav-btn){background:var(--panel2);color:var(--accent)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:var(--input-bg);border:1px solid var(--line);border-radius:13px;padding:12px 10px}.stat strong{display:block;font-size:22px;color:var(--accent);line-height:1.1}.stat span{font-size:10px;color:var(--muted);display:block;margin-top:5px}.pass-card{text-align:center;padding:23px 14px}.pass-icon{width:70px;height:70px;border:1px solid var(--line);background:var(--panel2);border-radius:22px;display:grid;place-items:center;font-size:34px;margin:2px auto 16px}.pass-card h3{font-size:22px;margin-bottom:7px}.pass-card p{color:var(--muted);font-size:13px;line-height:1.55;max-width:460px;margin:0 auto 18px}.role-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.role-head h3{margin:3px 0 0;font-size:22px}.private-tag{font-size:10px;color:var(--accent);border:1px solid var(--line);padding:6px 9px;border-radius:99px;letter-spacing:.07em;white-space:nowrap}.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.role{background:var(--input-bg);border:1px solid var(--line);border-radius:13px;padding:12px;min-height:95px;transition:background .15s,border-color .15s}.role.shown-card{background:var(--shown-bg);border-color:var(--shown-border)}.role .r-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-bottom:8px}.shown-pill{font-size:9px;padding:2px 7px;border-radius:99px;background:rgba(165,189,139,.2);color:var(--accent2);border:1px solid var(--accent2);text-transform:none;letter-spacing:.02em}.role .r-value{font-size:14px;line-height:1.45;font-weight:650}.role.bio{grid-column:1/-1;min-height:auto}.role.bio .r-value{font-size:17px}.term-q{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:4px;border-radius:99px;border:1px solid var(--accent);background:var(--panel2);color:var(--accent);font-size:10px;font-weight:900;vertical-align:baseline;line-height:1;cursor:pointer;user-select:none}.progress{height:5px;background:var(--input-bg);border-radius:10px;overflow:hidden;margin:12px 0 4px}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.round-current{border:1px solid var(--accent);background:var(--panel2);border-radius:17px;padding:17px;margin:13px 0}.round-current .big{font-size:38px;color:var(--accent);font-weight:900;line-height:1}.round-current .sub{color:var(--muted);font-size:12px;margin-top:7px}.round-row{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line);gap:10px}.round-row:last-child{border-bottom:0}.round-left{display:flex;align-items:center;gap:11px}.round-num{width:31px;height:31px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:12px}.round-row.done .round-num{color:var(--accent2)}.round-row strong{font-size:13px}.round-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.round-count{font-weight:850;color:var(--accent);font-size:18px;white-space:nowrap}.stepper{display:flex;align-items:center;gap:12px;margin:12px 0}.stepper button{width:38px;height:38px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;font-size:20px}.stepper strong{font-size:22px;min-width:30px;text-align:center}.timer-wrap{text-align:center;padding:10px 0 4px}.timer-face{width:min(68vw,245px);aspect-ratio:1;border-radius:50%;margin:8px auto 16px;border:7px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel2)}.timer-face.finished{border-color:var(--danger)}.time{font-size:clamp(42px,12vw,57px);font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.timer-caption{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:4px}.presets-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.timer-controls{display:flex;gap:9px}.timer-controls button{flex:1}.timer-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-top:14px}.empty{text-align:center;color:var(--muted);padding:15px;font-size:13px;line-height:1.5}.footer{text-align:center;color:var(--muted);font-size:11px;margin:24px 0 0;line-height:1.65;letter-spacing:.03em}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--accent);color:var(--accent-ink);padding:11px 15px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:var(--shadow);transition:.2s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.app{padding-left:12px;padding-right:12px}.panel{padding:15px}.fields{gap:10px}.role-grid{gap:7px}.role{padding:10px}.role .r-value{font-size:13px}.nav button{font-size:11px}.stats{gap:6px}.stat{padding:10px 7px}.stat strong{font-size:19px}}
+
+.quick-actions{display:flex;gap:9px;margin:-8px 0 15px}.quick-actions .btn{flex:1;padding:11px 10px;font-size:12px}.catastrophe-banner{border-color:var(--danger)}.catastrophe-banner h3{font-size:18px;margin:5px 0 7px}.catastrophe-banner p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.catastrophe-preview .preview-text{font-size:13px;line-height:1.55;color:var(--muted);margin:4px 0 12px}.catastrophe-preview .btn{width:100%}.bunker-discovery{border-color:var(--accent)}.bunker-discovery.need-attention{box-shadow:0 0 0 3px rgba(214,179,106,.32),var(--shadow)}.bunker-discovery h3{margin:5px 0 8px;font-size:18px}.bunker-locked{background:var(--input-bg);border:1px dashed var(--line);padding:15px;border-radius:14px;color:var(--muted);font-size:13px;line-height:1.5}.bunker-open{border:1px solid var(--accent2);background:var(--panel2);border-radius:14px;padding:15px}.bunker-open h4{margin:0 0 7px;font-size:17px;color:var(--accent)}.bunker-open p{margin:0;color:var(--text);font-size:13px;line-height:1.5}.bunker-effect{margin-top:11px;padding:10px 11px;border-radius:10px;background:rgba(214,179,106,.12);color:var(--text);font-size:12px;line-height:1.45}.bunker-stamp{font-size:10px;letter-spacing:.16em;color:var(--accent2);font-weight:850;text-transform:uppercase;margin-bottom:7px}.secondary-row{display:flex;gap:8px;flex-wrap:wrap}.secondary-row .btn{flex:1}
+
+.survival-focus{margin-top:12px;padding:12px;border:1px solid var(--line);background:var(--input-bg);border-radius:12px;color:var(--text);font-size:12px;line-height:1.5}.survival-focus strong{display:block;color:var(--accent);font-size:10px;letter-spacing:.12em;margin-bottom:5px}.fixed-rounds{padding:12px 13px;border-radius:11px;background:var(--input-bg);border:1px solid var(--accent);color:var(--text);font-weight:850}.role.profession{order:-1;grid-column:1/-1;min-height:116px;border:2px solid var(--accent);background:var(--panel2);padding:15px}.role.profession.shown-card{background:var(--shown-bg);border-color:var(--shown-border)}.role.profession .r-label{color:var(--accent);font-size:11px}.role.profession .r-value{font-size:20px;line-height:1.3}.archive-box{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--input-bg)}.archive-title{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--accent2);margin-bottom:9px}.archive-list{display:grid;gap:8px}.archive-entry{padding:10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}.player-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;min-width:0;padding:13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}.player-entry > span:first-child{min-width:0;flex:1}.player-entry strong{display:block;font-size:13px}.player-entry small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.45}.player-code-line{display:block;margin-top:5px;font-size:11px;color:var(--accent);word-break:break-word;overflow-wrap:anywhere}.player-entry .arrow{color:var(--accent);font-size:18px;flex-shrink:0}.archive-entry strong{display:block;color:var(--accent);font-size:12px;margin-bottom:4px}.archive-entry small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.archive-entry p{margin:0;color:var(--text);font-size:11px;line-height:1.45}.round-current .big.zero{font-size:30px;color:var(--accent2)}
+
+.name-edit-box{margin-bottom:14px;padding:12px;border-radius:13px;background:var(--input-bg);border:1px solid var(--line)}.name-edit-box label{display:block;font-size:11px;color:var(--accent2);font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}.name-edit-row{display:flex;gap:8px}.name-edit-row .name-input{min-height:42px;padding:9px 12px;font-size:14px}.player-row-wrap{display:flex;gap:8px;align-items:stretch;min-width:0}.player-row-wrap .player-entry{flex:1;min-width:0}.player-entry.out{opacity:.55;border-style:dashed}.badge-status{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;font-weight:750}.badge-in{background:rgba(165,189,139,.18);color:var(--accent2);border:1px solid var(--accent2)}.badge-out{background:rgba(212,119,105,.18);color:var(--danger);border:1px solid var(--danger)}.status-toggle{border:1px solid var(--line);background:var(--input-bg);color:var(--muted);border-radius:12px;padding:0 11px;font-size:11px;font-weight:750;white-space:nowrap;flex-shrink:0}.event-card{border:1px solid var(--danger);background:var(--panel2);border-radius:15px;padding:15px;margin-top:14px}.event-card h4{margin:4px 0 8px;font-size:17px;color:var(--accent)}.event-card p{margin:0;font-size:13px;line-height:1.5;color:var(--text)}.event-log-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px}.ev-ok{background:rgba(165,189,139,.22);color:var(--accent2)}.ev-fail{background:rgba(212,119,105,.22);color:var(--danger)}
+
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.theme-btn{border:1px solid var(--line);background:var(--input-bg);color:var(--text);border-radius:12px;padding:11px 8px;font-size:12px;font-weight:750;text-align:center}.theme-btn.active{border-color:var(--accent);background:var(--panel2);color:var(--accent)}.toggle-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border-radius:13px;background:var(--input-bg);border:1px solid var(--line);margin-top:10px}.toggle-card strong{display:block;font-size:13px}.toggle-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.switch-btn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:11px;font-weight:800;white-space:nowrap}.switch-btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.cat-pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.cat-pill{border:1px solid var(--line);background:var(--input-bg);color:var(--muted);border-radius:99px;padding:7px 11px;font-size:11px;font-weight:750}.cat-pill.active{background:var(--panel2);color:var(--accent);border-color:var(--accent)}.search-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}.search-row .name-input{min-height:40px;padding:8px 12px;font-size:13px}.item-toggle-list{display:grid;gap:7px;max-height:280px;overflow-y:auto;padding-right:2px}.item-toggle-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:12px}.item-toggle-btn.off{opacity:.45}.item-tag{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--input-bg);color:var(--muted);white-space:nowrap}.item-tag.funny{color:var(--accent);border:1px solid var(--line)}
+
+.pick-box{margin-top:12px;padding:13px;border-radius:14px;background:var(--input-bg);border:1px solid var(--line)}.pick-need-banner{padding:9px 11px;border-radius:10px;background:var(--panel2);border:1px solid var(--accent);font-size:12px;font-weight:750;margin-bottom:10px}.pick-list{display:grid;gap:7px;margin-top:8px}.pick-player-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px}.pick-player-btn.selected{border-color:var(--accent);background:var(--panel-top)}.pick-player-btn.disabled{opacity:.4;cursor:not-allowed}
+
+.seed-box{display:grid;gap:10px;margin-top:8px}.seed-display{display:flex;gap:8px;align-items:center}.seed-code{flex:1;background:var(--input-bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent);word-break:break-all}.player-code-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line);margin-bottom:12px;font-size:12px;flex-wrap:wrap}.player-code-badge{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;color:var(--accent);background:var(--panel2);padding:5px 9px;border-radius:8px;border:1px solid var(--line);word-break:break-all}.qr-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:14px;background:var(--input-bg);border:1px solid var(--line);margin:12px 0}.qr-box svg{background:#ffffff;padding:10px;border-radius:12px;width:176px;height:176px;display:block}.qr-caption{font-size:11px;color:var(--muted);text-align:center;line-height:1.4}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}.modal-card{width:min(680px,100%);max-height:85vh;overflow-y:auto;background:linear-gradient(150deg,var(--panel-top),var(--panel-bot));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.modal-head h3{margin:0;font-size:18px}.rules-list{display:grid;gap:10px;font-size:13px;line-height:1.55;color:var(--text)}.rules-list div{padding:12px 14px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line)}.rules-list strong{color:var(--accent)}
+
+@media(max-width:480px){.theme-grid{grid-template-columns:1fr}.top-actions{gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">⌂</div><div><h1>БУНКЕР</h1><small>ИГРА ДЛЯ КОМПАНИИ</small></div></div>
+    <div class="top-actions">
+      <button class="btn primary sm" id="openPlayerModeHeaderBtn" type="button">Я игрок</button>
+      <button class="btn secondary sm" id="openRulesBtn" type="button">Правила</button>
+      <button class="btn secondary sm" id="openTopSettingsBtn" type="button">Настройки</button>
+    </div>
+  </header>
+
+  <main id="setupScreen">
+    <section class="hero">
+      <div class="eyebrow">ПРОВЕРКА НА ВЫЖИВАНИЕ</div>
+      <h2>Кто попадёт<br>в бункер?</h2>
+      <p>Неизвестно, есть ли выжившие в других бункерах, поэтому в конце игры нужна хотя бы одна пара, которая сможет родить ребёнка после выхода наружу (не в бункере). У ведущего на устройстве собрана вся информация об убежище и всех карточках — технически он может открыть её в любой момент, но по умолчанию карточки скрыты от лишних глаз.</p>
+      <div class="secondary-row" style="margin-top:14px">
+        <button class="btn primary" id="openPlayerModeHeroBtn" type="button">Я игрок — ввести код персонажа</button>
+      </div>
+    </section>
+
+    <section class="panel catastrophe-preview">
+      <div class="eyebrow">СЦЕНАРИЙ ЭТОЙ ИГРЫ</div>
+      <h3 id="setupCatastropheTitle">Катастрофа выбирается случайно</h3>
+      <p class="preview-text" id="setupCatastropheText">Каждая партия начинается с нового сценария выживания.</p>
+      <div class="survival-focus" id="setupCatastropheFocus"></div>
+      <button class="btn secondary" id="rerollCatastrophe" type="button">🎲 Выбрать другую катастрофу</button>
+    </section>
+
+    <section class="panel">
+      <h3>Настройки игры</h3>
+      <div class="fields">
+        <div class="field"><label for="players">Количество игроков</label><input id="players" type="number" min="4" max="16" value="8"></div>
+        <div class="field"><label for="capacity">Мест в бункере</label><input id="capacity" type="number" min="1" max="15" value="4"></div>
+        <div class="field wide"><label>Раундов голосования</label><div class="fixed-rounds">5 раундов в каждой игре</div><small id="roundHint">Мест в бункере обычно в 2 раза меньше, чем игроков.</small></div>
+      </div>
+      <div class="hint">💡 Каждый игрок может получить короткий код своей карточки и открыть её на своём устройстве через кнопку «Я игрок».</div>
+      <button class="btn primary full" id="startGame" type="button">Создать игру →</button>
+    </section>
+    <div class="footer">Версия 4.3 · Создатель: Antonegor</div>
+  </main>
+
+  <main id="gameScreen" class="hidden">
+    <div class="quick-actions" id="gameQuickActions">
+      <button class="btn ghost" id="homeButton" type="button">← На стартовую</button>
+      <button class="btn danger" id="restartButton" type="button">↻ Начать сначала</button>
+    </div>
+    <section class="panel catastrophe-banner">
+      <div class="eyebrow">КАТАСТРОФА</div>
+      <h3 id="gameCatastropheTitle">—</h3>
+      <p id="gameCatastropheText">—</p>
+      <div class="survival-focus" id="gameCatastropheFocus"></div>
+    </section>
+    <div class="stats">
+      <div class="stat"><strong id="statPlayers">8</strong><span>Игроков</span></div>
+      <div class="stat"><strong id="statAlive">8</strong><span>В игре</span></div>
+      <div class="stat"><strong id="statCapacity">4</strong><span>Мест в бункере</span></div>
+    </div>
+    <nav class="nav" aria-label="Меню игры">
+      <button data-tab="rounds" class="main-nav-btn" type="button">Голосование</button>
+      <button data-tab="roles" class="active" type="button">Карточки</button>
+      <button data-tab="players" type="button">Игроки</button>
+      <button data-tab="timer" type="button">Таймер</button>
+    </nav>
+
+    <section id="rolesTab">
+      <div class="hint" style="margin-top:0;margin-bottom:12px">
+        🔑 <strong>Коды персонажей:</strong> сначала раздайте и посмотрите карточки всем участникам, затем переходите к голосованию. У каждой карточки есть короткий код и офлайн-QR — его можно скопировать здесь или отправить всем списком во вкладке «Игроки».
+      </div>
+      <div id="dealCover" class="panel pass-card">
+        <div class="pass-icon">▣</div>
+        <div class="eyebrow">СЕКРЕТНАЯ КАРТОЧКА</div>
+        <h3 id="dealTitle">Игрок 1, ваш выход</h3>
+        <p>Передайте телефон этому игроку. Нажмите кнопку, чтобы увидеть карточку. Можно сфотографировать на телефон или записать на бумагу — нельзя показывать другим или говорить не в свой ход.</p>
+        <button class="btn primary full" id="revealRole" type="button">Показать мои характеристики</button>
+        <div class="progress"><span id="dealProgress"></span></div>
+        <div class="muted" style="font-size:11px" id="dealCounter">Игрок 1 из 8</div>
+      </div>
+      <div id="roleReveal" class="panel hidden">
+        <div class="role-head"><div><div class="eyebrow">ВАША КАРТОЧКА</div><h3 id="roleTitle">Игрок 1</h3></div><span class="private-tag">НЕ ПОКАЗЫВАТЬ</span></div>
+        <div class="name-edit-box">
+          <label for="dealNameInput">Имя игрока (необязательно)</label>
+          <div class="name-edit-row">
+            <input class="name-input" id="dealNameInput" type="text" maxlength="28" placeholder="Например: Алексей">
+          </div>
+        </div>
+        <div class="player-code-strip">
+          <span>Код персонажа: <strong class="player-code-badge" id="dealCharCode">—</strong></span>
+          <button class="btn secondary sm" id="copyDealCharCode" type="button">Копировать код</button>
+        </div>
+        <div class="qr-box">
+          <div id="dealQrContainer"></div>
+          <div class="qr-caption" id="dealQrCaption">Офлайн-QR с кодом персонажа</div>
+        </div>
+        <div class="role-grid" id="roleGrid"></div>
+        <p class="muted" style="font-size:11px;margin:10px 0 0">Нажмите на <strong>?</strong> рядом со сложным словом для короткого пояснения.</p>
+        <button class="btn primary full" id="hideAndPass" type="button">Записал(а) / сфотографировал(а). Скрыть и передать</button>
+      </div>
+      <div id="dealDone" class="panel pass-card hidden">
+        <div class="pass-icon">✓</div><div class="eyebrow">РАЗДАЧА ЗАВЕРШЕНА</div><h3>Все получили свои роли</h3><p>В 1-м круге все рассказывают <strong>ПРОФЕССИЮ</strong>, далее — по одной характеристике за круг. Теперь можно переходить на вкладку «Голосование».</p><button class="btn primary full" id="goRounds" type="button">Перейти к голосованию →</button>
+      </div>
+    </section>
+
+    <section id="playersTab" class="hidden">
+      <div class="panel">
+        <div class="eyebrow">СПИСОК УЧАСТНИКОВ</div>
+        <h3 style="margin-top:6px">Игроки, коды и их роли</h3>
+        <p class="muted" style="font-size:12px;line-height:1.5">Нажмите на игрока, чтобы переименовать его или посмотреть полную карточку и QR. Кнопка справа отмечает выбывшего (после выбывания игрок вскрывает остальные параметры; вернуть его нельзя).</p>
+        <button class="btn primary" id="shareAllCodesBtn" type="button" style="width:100%;margin-bottom:12px">Поделиться всеми кодами</button>
+        <div id="playerRoster" class="archive-list"></div>
+        <div id="playerDetail" class="hidden" style="margin-top:14px">
+          <div class="role-head"><div><div class="eyebrow">ПОЛНАЯ КАРТОЧКА</div><h3 id="playerDetailTitle">Игрок 1</h3></div><span class="private-tag">ПОДСКАЗКА</span></div>
+          <div class="name-edit-box">
+            <label for="detailNameInput">Имя игрока</label>
+            <div class="name-edit-row">
+              <input class="name-input" id="detailNameInput" type="text" maxlength="28" placeholder="Введите имя">
+              <button class="btn secondary" id="saveDetailName" type="button">Сохранить</button>
+            </div>
+          </div>
+          <div class="player-code-strip">
+            <span>Код персонажа: <strong class="player-code-badge" id="detailCharCode">—</strong></span>
+            <button class="btn secondary sm" id="copyDetailCharCode" type="button">Копировать код</button>
+          </div>
+          <div class="qr-box">
+            <div id="detailQrContainer"></div>
+            <div class="qr-caption" id="detailQrCaption">Офлайн-QR с кодом персонажа</div>
+          </div>
+          <div class="role-grid" id="playerDetailGrid"></div>
+          <button class="btn secondary full" id="closePlayerDetail" type="button">← Назад к списку игроков</button>
+        </div>
+        <button class="btn ghost full" id="playersBack" type="button">← Вернуться к голосованию</button>
+      </div>
+    </section>
+
+    <section id="roundsTab" class="hidden">
+      <div class="panel bunker-discovery" id="bunkerDiscoveryPanel">
+        <div class="eyebrow">СЕКРЕТЫ УБЕЖИЩА</div>
+        <h3>Что ещё скрывает бункер?</h3>
+        <div id="bunkerLocked" class="bunker-locked">Откройте факт о бункере для текущего раунда — новую комнату, запас или расширение ресурсов. Пока факт за этот раунд не открыт, перейти к следующему раунду нельзя.</div>
+        <div id="bunkerRevealed" class="bunker-open hidden">
+          <div class="bunker-stamp" id="bunkerRoundStamp">ОТКРЫТИЕ РАУНДА 1</div>
+          <h4 id="bunkerTitle">—</h4>
+          <p id="bunkerDescription">—</p>
+        </div>
+        <div class="archive-box"><div class="archive-title">ЖУРНАЛ ОТКРЫТИЙ БУНКЕРА</div><div id="bunkerHistory" class="archive-list"><div class="empty">Пока ничего не обнаружено.</div></div></div>
+        <button class="btn primary full" id="revealBunker" type="button">Открыть факт о бункере</button>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">ПЛАН ЭВАКУАЦИИ</div>
+        <h3 style="margin-top:6px">Сколько мест останется?</h3>
+        <div class="stats" style="margin-bottom:4px">
+          <div class="stat"><strong id="roundAlive">8</strong><span>Сейчас в игре</span></div>
+          <div class="stat"><strong id="roundNeed">4</strong><span>Нужно исключить</span></div>
+          <div class="stat"><strong id="roundLeft">5</strong><span>Раундов осталось</span></div>
+        </div>
+        <div id="roundCurrent" class="round-current"></div>
+        <div class="muted" style="font-size:11px;line-height:1.45">В 1-м круге все вскрывают <strong>ПРОФЕССИЮ</strong>. Далее каждый круг вскрывается только 1 характеристика. Голосование открытое, воздержаться нельзя.</div>
+        <div id="roundList" style="margin-top:12px"></div>
+      </div>
+
+      <div class="panel" id="roundActionPanel">
+        <h3 id="roundActionTitle">Итог голосования раунда</h3>
+        <div id="eliminationBlock" class="pick-box">
+          <div class="pick-need-banner" id="roundElimHint">Выбывает: 0 чел.</div>
+          <div id="eliminationControls">
+            <div class="muted" style="font-size:12px">Количество выбывших по таблице (можно изменить до 2 человек).</div>
+            <div class="stepper">
+              <button id="minusOut" type="button" aria-label="Уменьшить">−</button>
+              <strong id="outCount">0</strong>
+              <button id="plusOut" type="button" aria-label="Увеличить">+</button>
+              <span class="muted" style="font-size:12px">человек</span>
+            </div>
+            <div class="eyebrow" style="margin-top:8px">ВЫБЕРИТЕ ВЫБЫВАЮЩИХ ИГРОКОВ</div>
+            <div id="eliminatedPicker" class="pick-list"></div>
+          </div>
+          <div id="noEliminationNote" class="muted hidden" style="font-size:12px;line-height:1.45">В этом раунде по правилам никто не выбывает. Сначала откройте факт о бункере выше, а затем переходите дальше.</div>
+        </div>
+        <button class="btn primary full" id="completeRound" type="button">Завершить 1-й круг и перейти ко 2-му</button>
+      </div>
+
+      <div class="panel hidden" id="roundFinished">
+        <div class="pass-icon">★</div>
+        <h3 style="text-align:center">Бункер укомплектован!</h3>
+        <p class="empty" id="finishText">Осталось нужное количество игроков.</p>
+
+        <div id="finalChoiceBox" class="hint" style="margin-top:10px">
+          <div class="eyebrow" style="margin-bottom:6px">ФИНАЛЬНАЯ ПРОВЕРКА</div>
+          <strong style="display:block;font-size:14px;margin-bottom:6px">Сыграем в финальные испытания бункера?</strong>
+          <span>Выпадет 3 события: 1 особое под вашу катастрофу и 2 случайных из базы. Для успеха нужно пройти минимум 2 из 3. Либо можно сразу узнать итог укомплектования бункера.</span>
+          <div class="secondary-row" style="margin-top:14px">
+            <button class="btn primary" id="startFinalEvents" type="button">Да, сыграть в испытания (3)</button>
+            <button class="btn secondary" id="skipFinalEvents" type="button">Узнать итог</button>
+          </div>
+        </div>
+
+        <div id="finalSkippedBox" class="hidden" style="margin:14px 0">
+          <div id="noEventsOutcomeCard" class="hint"></div>
+        </div>
+
+        <div id="finalEventsBox" class="hidden" style="margin-top:14px">
+          <div class="eyebrow">ИСПЫТАНИЯ ВЫЖИВШИХ</div>
+          <h4 style="margin:5px 0 8px;font-size:17px" id="eventsHeaderTitle">Испытание 1 из 3</h4>
+          <p class="muted" style="font-size:12px;line-height:1.45;margin:0" id="eventsHeaderDesc">Обсудите решение команды и отметьте исход.</p>
+          <div class="bunker-effect" id="openedParamsHint" style="margin-top:10px"></div>
+          <div id="currentEventWrap"></div>
+          <div class="secondary-row" id="eventResolveRow" style="margin-top:12px">
+            <button class="btn success-btn" id="eventPassBtn" type="button">✓ Справились</button>
+            <button class="btn danger" id="eventFailBtn" type="button">✕ Провалили</button>
+          </div>
+          <button class="btn primary full hidden" id="nextEventBtn" type="button">Следующее испытание →</button>
+
+          <div id="afterThreeChoiceBox" class="hidden" style="margin-top:14px">
+            <div class="secondary-row">
+              <button class="btn primary" id="showThreeVerdictBtn" type="button">Узнать итог</button>
+              <button class="btn hardcore" id="enterSurvivalModeBtn" type="button">💀 Режим выживания (хард)</button>
+            </div>
+          </div>
+
+          <div id="survivalControlsBox" class="hidden" style="margin-top:12px">
+            <button class="btn secondary full" id="stopSurvivalModeBtn" type="button">Завершить режим выживания и узнать итог</button>
+          </div>
+
+          <div class="archive-box">
+            <div class="archive-title">ЖУРНАЛ ИСПЫТАНИЙ</div>
+            <div id="finalEventsLog" class="archive-list"><div class="empty">Отметьте результат испытания.</div></div>
+          </div>
+          <div id="finalVerdictBox" class="hint hidden" style="margin-top:12px"></div>
+        </div>
+
+        <div class="secondary-row" style="margin-top:16px">
+          <button class="btn secondary" id="newGame" type="button">На стартовую</button>
+          <button class="btn danger" id="restartFromFinish" type="button">Начать сначала</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="timerTab" class="hidden">
+      <div class="panel">
+        <div class="eyebrow">ТАЙМЕР ОБСУЖДЕНИЯ</div><h3 style="margin-top:6px">Время на обсуждение</h3>
+        <div class="presets-row">
+          <button class="btn secondary sm" data-preset="30" type="button">30 секунд</button>
+          <button class="btn secondary sm" data-preset="60" type="button">1 минута</button>
+          <button class="btn secondary sm" data-preset="180" type="button">3 минуты</button>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-face" id="timerFace"><div class="time" id="timeDisplay">00:30</div><div class="timer-caption" id="timerCaption">ГОТОВ К СТАРТУ</div></div>
+          <div class="timer-controls"><button class="btn primary" id="timerStart" type="button">Старт</button><button class="btn secondary" id="timerReset" type="button">Сброс</button></div>
+        </div>
+        <div class="timer-settings">
+          <div class="field"><label for="timerMinutes">Минуты (ручной ввод)</label><input class="timer-input" id="timerMinutes" type="number" min="0" max="180" value="0"></div>
+          <div class="field"><label for="timerSeconds">Секунды (ручной ввод)</label><input class="timer-input" id="timerSeconds" type="number" min="0" max="59" value="30"></div>
+        </div>
+        <div class="hint">Когда время закончится, приложение подаст звуковой сигнал.</div>
+      </div>
+    </section>
+
+    <div class="footer" id="gameFooter" style="display:none">Версия 4.3 · Создатель: Antonegor</div>
+  </main>
+
+  <section id="standaloneSettingsScreen" class="hidden">
+    <div class="quick-actions">
+      <button class="btn primary" id="returnFromSettingsBtn" type="button">← Вернуться</button>
+    </div>
+    <div id="standaloneSettingsHost"></div>
+    <div class="footer">Версия 4.3 · Создатель: Antonegor</div>
+  </section>
+
+  <section id="playerSoloScreen" class="hidden">
+    <div class="quick-actions">
+      <button class="btn primary" id="exitPlayerSoloBtn" type="button">← Вернуться</button>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">РЕЖИМ ИГРОКА</div>
+      <h3 style="margin-top:6px">Открыть персонажа по коду</h3>
+      <p class="muted" style="font-size:12px;line-height:1.5;margin:0 0 10px">Введите код вашего персонажа (например, <span class="player-code-badge">P1-1A2B3C4D</span>), чтобы увидеть 6 параметров на своём устройстве.</p>
+      <div class="name-edit-row">
+        <input class="name-input" id="soloCodeInput" type="text" maxlength="120" placeholder="Введите код или ссылку с кодом">
+        <button class="btn primary sm" id="loadSoloByCodeBtn" type="button">Показать</button>
+      </div>
+      <div id="soloCharacterCard" class="hidden" style="margin-top:16px">
+        <div class="role-head">
+          <div>
+            <div class="eyebrow" id="soloPlayerLabel">ИГРОК 1</div>
+            <h3 id="soloCharTitle">Карточка персонажа</h3>
+          </div>
+          <span class="player-code-badge" id="soloCodeBadge">—</span>
+        </div>
+        <p class="muted" style="font-size:12px;line-height:1.45;margin:0 0 10px">Нажмите на любой параметр, чтобы отметить его как «Уже показано» (цвет сменится, текст останется чётким). Значки <strong>?</strong> объясняют сложные слова.</p>
+        <div class="role-grid" id="soloRoleGrid"></div>
+      </div>
+    </div>
+    <div class="footer">Версия 4.3 · Создатель: Antonegor</div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">СПРАВКА ДЛЯ ИГРОКОВ</div>
+        <h3 id="rulesTitle">Правила игры «Бункер»</h3>
+      </div>
+      <button class="btn secondary sm" id="closeRulesBtn" type="button">Закрыть</button>
+    </div>
+    <div class="rules-list">
+      <div><strong>1. Места, ресурсы, пара и срок:</strong> мест в бункере в <strong>2 раза меньше</strong>, чем игроков. Добавить лишних людей нельзя — не хватит кислорода и еды, если не выпадет особое расширение ресурсов (например, еда или кислород ещё на 1 человека, когда второй компонент нужно добыть отдельно). Неизвестно, есть ли выжившие в других бункерах, поэтому в конце игры нужна хотя бы одна пара, которая сможет родить ребёнка после выхода наружу (не в бункере). Базовый срок в убежище — <strong>1 год</strong>, пока снаружи всё не устаканится для первого выхода.</div>
+      <div><strong>2. Раздача карточек и коды:</strong> каждый получает карточку с 6 параметрами — её можно сфотографировать на телефон или записать на бумагу. Запрещено показывать карточки другим или говорить о них не в свой ход. У каждой карточки есть короткий код персонажа и офлайн-QR (для быстрого открытия на своём устройстве через кнопку «Я игрок»), а у всей партии есть общий <strong>сид игры</strong>, по которому можно воссоздать такой же расклад.</div>
+      <div><strong>3. Порядок раскрытия, факты и открытое голосование:</strong> в <strong>1-м круге</strong> все рассказывают карточку <strong>ПРОФЕССИИ</strong>. Далее каждый круг вскрывается <strong>ТОЛЬКО одна</strong> информация о себе. Игроки не могут изменять факты с карточек, но могут добавлять информацию от себя (например: факт <em>«Я вор-карманник»</em> — добавление от игрока: <em>«Но я стараюсь воровать только у богатых и отдаю бедным»</em>), а остальные решают, верить этому или сомневаться. Голосование проходит в <strong>открытом режиме</strong>, воздержаться нельзя. При равенстве голосов — монетка или «камень, ножницы, бумага». Выбывший игрок вскрывает остальные свои параметры; вернуть его уже нельзя.</div>
+      <div><strong>4. Темп игры и финал:</strong> скорость игры может быть разной и её можно не ограничивать, а если обсуждение затягивается — во вкладке «Таймер» есть готовые отрезки (30 сек, 1 мин, 3 мин) и ручной ввод. Когда бункер укомплектован, можно пройти 3 финальных испытания (нужно минимум 2 из 3) или рискнуть в жёстком режиме выживания.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="updatesModal" role="dialog" aria-modal="true" aria-labelledby="updatesTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">ЖУРНАЛ ВЕРСИЙ</div>
+        <h3 id="updatesTitle">Последние обновления</h3>
+      </div>
+      <button class="btn secondary sm" id="closeUpdatesBtn" type="button">Закрыть</button>
+    </div>
+    <div class="rules-list">
+      <div><strong>Версия 4.3 (текущая):</strong> убран баг с выезжающим кодом персонажа рядом с подсказкой «?»; добавлен полностью автономный офлайн-генератор QR-кода на карточке персонажа и автоподхват кода из адресной строки (`?code=...`).</div>
+      <div><strong>Версия 4.2:</strong> старт игры открывает сначала вкладку «Карточки»; исправлен перенос кода персонажа в списке игроков; в финале добавлена подсказка по открытым за игру параметрам.</div>
+      <div><strong>Версия 4.1:</strong> код персонажа теперь содержит точные данные героя для 100% одинаковой сборки на любом устройстве; из финальных концовок убрано напоминание про пару после выхода.</div>
+      <div><strong>Версия 4.0:</strong> исправлена вёрстка правил и значков «?», словарь перенесён в настройки с поиском, «медвежатник» заменён на «взломщик», добавлен режим «Я игрок» с отметкой показанных параметров, «Голосование» стало главной кнопкой, добавлен быстрый возврат из настроек, 0 выбывших скрывает выбор игроков, заблокирован переход дальше без открытия факта о бункере, убраны строки плюсов/минусов у находок, таймер переведён на 30 сек по умолчанию с пресетами, добавлены история игр в сессии и уникальные концовки под катастрофы.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="termModal" role="dialog" aria-modal="true" aria-labelledby="termModalTitle">
+  <div class="modal-card" style="max-width:460px">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">КОРОТКО И ПРОСТО</div>
+        <h3 id="termModalTitle">Термин</h3>
+      </div>
+      <button class="btn secondary sm" id="closeTermModalBtn" type="button">Понятно</button>
+    </div>
+    <p id="termModalText" style="margin:0;font-size:14px;line-height:1.55"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<template id="settingsTemplate">
+  <div class="panel">
+    <div class="eyebrow">СИД ИГРЫ</div>
+    <h3 style="margin-top:6px">Код партии для повторения расклада</h3>
+    <div class="seed-box">
+      <div class="seed-display">
+        <div class="seed-code" data-role="seedValue">Игра ещё не создана</div>
+        <button class="btn secondary sm" type="button" data-role="copySeedBtn" disabled>Копировать сид</button>
+      </div>
+      <div class="field">
+        <label for="loadSeedInput">Сгенерировать игру по сиду</label>
+        <div class="name-edit-row">
+          <input class="name-input" id="loadSeedInput" data-role="seedInput" type="text" placeholder="Вставьте сид, например: BNKR-8P-4C-R-...">
+          <button class="btn primary sm" type="button" data-role="applySeedBtn">Загрузить</button>
+        </div>
+        <small>Воссоздаёт тот же сценарий, карточки и расклад, что и в исходной игре.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">ОФОРМЛЕНИЕ</div>
+    <h3 style="margin-top:6px">Тема приложения</h3>
+    <div class="theme-grid">
+      <button class="theme-btn active" data-theme="bunker" type="button">Тёмный бункер</button>
+      <button class="theme-btn" data-theme="alert" type="button">Аварийный протокол</button>
+      <button class="theme-btn" data-theme="cryo" type="button">Холодная криокамера</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">ФОРМАТЫ КАРТОЧЕК</div>
+    <h3 style="margin-top:6px">Обычный и шуточный режимы</h3>
+    <div class="toggle-card">
+      <div>
+        <strong>Обычный формат (реальные карточки)</strong>
+        <small>Всегда включён — реальные роли, включая полицейского, вора и взломщика в одной партии.</small>
+      </div>
+      <span class="switch-btn on">ВСЕГДА ВКЛ</span>
+    </div>
+    <div class="toggle-card">
+      <div>
+        <strong>Шуточный формат</strong>
+        <small>Добавляет забавные карточки к общему набору.</small>
+      </div>
+      <button class="switch-btn" data-role="funnyToggle" type="button">ВЫКЛ</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">РУЧНАЯ ПРАВКА БАЗЫ</div>
+    <h3 style="margin-top:6px">Поиск и включение/отключение карточек</h3>
+    <p class="muted" style="font-size:12px;line-height:1.45;margin:0 0 8px">Выберите категорию и введите буквы — совпадения подберутся сразу. Нажмите на карточку, чтобы выключить или вернуть её.</p>
+    <div class="cat-pills" data-role="catPills"></div>
+    <div class="search-row">
+      <input class="name-input" type="search" placeholder="Введите буквы для поиска..." data-role="searchInput">
+      <button class="btn secondary sm" type="button" data-role="clearSearch">Очистить</button>
+    </div>
+    <div class="item-toggle-list" data-role="itemList"></div>
+    <button class="btn secondary full" type="button" data-role="resetCustom">Включить все карточки обратно</button>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">СЛОВАРЬ СЛОЖНЫХ СЛОВ</div>
+    <h3 style="margin-top:6px">Простые объяснения терминов из игры</h3>
+    <div class="search-row">
+      <input class="name-input" type="search" placeholder="Введите буквы термина (например: арах, дайв, цин)..." data-role="dictSearchInput">
+      <button class="btn secondary sm" type="button" data-role="clearDictSearch">Очистить</button>
+    </div>
+    <div class="archive-list" data-role="dictList" style="max-height:260px;overflow-y:auto"></div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">СЕССИЯ</div>
+    <h3 style="margin-top:6px">История игр в этой сессии</h3>
+    <div class="archive-list" data-role="sessionHistoryList"></div>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">ИНФОРМАЦИЯ</div>
+    <h3 style="margin-top:6px">Версия приложения: 4.3</h3>
+    <button class="btn secondary full" style="margin-top:0" type="button" data-role="openUpdates">Последние обновления</button>
+  </div>
+</template>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'bunker_party_prefs_v4_3';
+
+  // Компактный автономный генератор QR-кода (Version 1-L / Version 2-L / Version 3-L / Version 4-L в байтовом режиме, GF(256) Reed-Solomon)
+  const OfflineQR = (() => {
+    const EXP = new Uint8Array(256);
+    const LOG = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return EXP[(LOG[a] + LOG[b]) % 255];
+    }
+    function rsGeneratorPoly(ecLen) {
+      let poly = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      return poly.slice(1);
+    }
+    function rsRemainder(dataBytes, ecLen) {
+      const gen = rsGeneratorPoly(ecLen);
+      const res = new Array(ecLen).fill(0);
+      for (const b of dataBytes) {
+        const lead = b ^ res[0];
+        res.shift();
+        res.push(0);
+        if (lead !== 0) {
+          for (let i = 0; i < ecLen; i++) {
+            res[i] ^= gfMul(gen[i], lead);
+          }
+        }
+      }
+      return res;
+    }
+
+    // [version, totalCodewords, ecCodewords] для уровня L
+    const VERSIONS = [
+      [1, 26, 7],   // до 17 байт
+      [2, 44, 10],  // до 32 байт
+      [3, 70, 15],  // до 53 байт
+      [4, 100, 20]  // до 78 байт
+    ];
+
+    function isReserved(ver, r, c) {
+      const size = ver * 4 + 17;
+      // Finder patterns + separators
+      const inFinder = (rr, cc) => (rr < 9 && cc < 9) || (rr < 9 && cc >= size - 8) || (rr >= size - 8 && cc < 9);
+      if (inFinder(r, c)) return true;
+      // Timing patterns
+      if (r === 6 || c === 6) return true;
+      // Alignment pattern for version >= 2 (center at size - 7)
+      if (ver >= 2) {
+        const ac = size - 7;
+        if (Math.abs(r - ac) <= 2 && Math.abs(c - ac) <= 2) return true;
+      }
+      return false;
+    }
+
+    function placeFinder(mat, r0, c0) {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = r0 + r, cc = c0 + c;
+          if (rr < 0 || cc < 0 || rr >= mat.length || cc >= mat.length) continue;
+          const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+          const isInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          mat[rr][cc] = (isBorder || isInner) && r !== -1 && r !== 7 && c !== -1 && c !== 7;
+        }
+      }
+    }
+
+    function placeAlignment(mat, center) {
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const isEdge = Math.abs(r) === 2 || Math.abs(c) === 2;
+          const isCenter = r === 0 && c === 0;
+          mat[center + r][center + c] = isEdge || isCenter;
+        }
+      }
+    }
+
+    function encodeBytePayload(str) {
+      const bytes = new TextEncoder().encode(str);
+      const chosen = VERSIONS.find(([, total, ec]) => (total - ec) - 3 >= bytes.length);
+      if (!chosen) return null;
+      const [ver, totalCw, ecCw] = chosen;
+      const dataCw = totalCw - ecCw;
+
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+
+      // Mode 0100 (byte) + char count (8 bits)
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+
+      const maxBits = dataCw * 8;
+      const termLen = Math.min(4, maxBits - bits.length);
+      pushBits(0, termLen);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const codewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+        codewords.push(byte);
+      }
+      const pads = [0xEC, 0x11];
+      let pIdx = 0;
+      while (codewords.length < dataCw) {
+        codewords.push(pads[pIdx % 2]);
+        pIdx++;
+      }
+
+      const ec = rsRemainder(codewords, ecCw);
+      const all = codewords.concat(ec);
+      const stream = [];
+      for (const cw of all) {
+        for (let i = 7; i >= 0; i--) stream.push((cw >> i) & 1);
+      }
+
+      const size = ver * 4 + 17;
+      const mat = Array.from({ length: size }, () => Array(size).fill(false));
+      placeFinder(mat, 0, 0);
+      placeFinder(mat, 0, size - 7);
+      placeFinder(mat, size - 7, 0);
+      if (ver >= 2) placeAlignment(mat, size - 7);
+      for (let i = 8; i < size - 8; i++) {
+        mat[6][i] = i % 2 === 0;
+        mat[i][6] = i % 2 === 0;
+      }
+      // Dark module
+      mat[size - 8][8] = true;
+
+      let bitPtr = 0;
+      let dir = -1;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const row = dir === -1 ? (size - 1 - step) : step;
+          for (let cOff = 0; cOff < 2; cOff++) {
+            const c = col - cOff;
+            if (!isReserved(ver, row, c)) {
+              const bit = bitPtr < stream.length ? stream[bitPtr++] : 0;
+              const mask = (row + c) % 2 === 0;
+              mat[row][c] = Boolean(bit ^ (mask ? 1 : 0));
+            }
+          }
+        }
+        dir *= -1;
+      }
+
+      // Format info for mask 0 and EC level L (01): bits = 111011111000100
+      const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+      const fCoords1 = [[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[7,8],[8,8],[8,7],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0]];
+      const fCoords2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+      for (let i = 0; i < 15; i++) {
+        const val = fmtBits[i] === 1;
+        const [r1, c1] = fCoords1[i];
+        const [r2, c2] = fCoords2[i];
+        mat[r1][c1] = val;
+        mat[r2][c2] = val;
+      }
+
+      return { size, mat };
+    }
+
+    function toSvg(payload) {
+      const built = encodeBytePayload(payload);
+      if (!built) return '';
+      const { size, mat } = built;
+      const quiet = 4;
+      const total = size + quiet * 2;
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (mat[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#101714"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="QR-код: ${payload.replace(/"/g, '')}"><rect width="${total}" height="${total}" fill="#ffffff"/>${rects}</svg>`;
+    }
+
+    return { toSvg };
+  })();
+
+  const TERM_GLOSSARY = {
+    'арахнофобия': 'Очень сильный страх пауков.',
+    'дайвинг': 'Погружение под воду со специальным аквалангом и снаряжением.',
+    'гидропоника': 'Выращивание растений в питательном растворе без обычной земли.',
+    'эпидемиолог': 'Врач, который изучает, как распространяются болезни, и помогает их остановить.',
+    'цинга': 'Болезнь из-за нехватки витамина C — кровоточат дёсны и слабеют силы.',
+    'взломщик': 'Человек, который умеет открывать сложные замки и сейфы.',
+    'азбука морзе': 'Способ передавать буквы точками и тире через звук, свет или сигнал.',
+    'спелеология': 'Исследование подземных пещер и гротов.',
+    'локпикинг': 'Вскрытие замков отмычками без ключа.',
+    'бушкрафт': 'Навыки выживания на природе с помощью простых вещей и подручных материалов.',
+    'консервирование': 'Способ надолго сохранить еду, чтобы она не испортилась.',
+    'дезинфекция': 'Уничтожение опасных микробов и вирусов.',
+    'гермодверь': 'Очень плотная дверь, которая не пропускает газ, воду, дым или радиацию.',
+    'радиационный фон': 'Уровень невидимого излучения вокруг; высокий фон опасен для здоровья.',
+    'автономность': 'Способность держаться самому по себе без внешней помощи и сетей.',
+    'переохлаждение': 'Опасное падение температуры тела из-за сильного холода.',
+    'микрозелень': 'Молодые ростки зелени, которые быстро растут и дают витамины.',
+    'дозиметр': 'Прибор, который измеряет уровень радиации.',
+    'карманник': 'Вор, который незаметно вытаскивает вещи из карманов или сумок.',
+    'патоген': 'Микроб или вирус, который вызывает болезнь.',
+    'опылители': 'Насекомые (например, пчёлы), которые помогают растениям давать плоды.',
+    'экосистема': 'Взаимосвязанный мир живых существ и природы вокруг них.',
+    'гидрокостюм': 'Плотный костюм для защиты от холодной воды.',
+    'карантин': 'Особые правила изоляции и защиты, чтобы болезнь не распространялась.'
+  };
+
+  const rawData = {
+    jobs:[
+      ['Врач-терапевт',0],['Хирург',0],['Инженер-энергетик',0],['Электрик',0],['Сантехник',0],['Повар',0],['Фермер',0],['Биолог',0],['Химик',0],['Учитель физики',0],['Учитель начальных классов',0],['Программист',0],['Системный администратор',0],['Механик',0],['Автомеханик',0],['Строитель',0],['Архитектор',0],['Психолог',0],['Ветеринар',0],['Пожарный',0],['Спасатель МЧС',0],['Военный связист',0],['Пилот',0],['Моряк',0],['Геолог',0],['Метеоролог',0],['Охранник',0],['Охотник',0],['Рыбак',0],['Парикмахер',0],['Шахтёр',0],['Агроном',0],['Радиоведущий',0],['Водитель грузовика',0],['Логист',0],['Портной',0],['Сварщик',0],['Фельдшер',0],['Стоматолог',0],['Фотограф',0],['Актёр',0],['Музыкант',0],['Спортивный тренер',0],['Юрист',0],['Бухгалтер',0],['Археолог',0],['Картограф',0],['Плотник',0],['Библиотекарь',0],['Кондитер',0],['Дизайнер',0],['Дипломат',0],['Полевой исследователь',0],['Инструктор по выживанию',0],
+      ['Полицейский',0],['Вор',0],['Карманник',0],['Взломщик',0],['Следователь',0],
+      ['Медсестра',0],['Эпидемиолог',0],['Микробиолог',0],['Радиотехник',0],['Инженер-строитель',0],['Инженер по вентиляции',0],['Гидролог',0],['Почвовед',0],['Зоолог',0],['Лесник',0],['Пчеловод',0],['Пекарь',0],['Мясник',0],['Молочник',0],['Швея',0],['Слесарь',0],['Токарь',0],['Крановщик',0],['Машинист поезда',0],['Диспетчер аэропорта',0],['Капитан речного судна',0],['Косметолог',0],['Массажист',0],['Лаборант',0],['Хранитель музея',0],['Переводчик',0],['Журналист',0],['Оператор дрона',0],['Специалист по кибербезопасности',0],['Разработчик игр',0],['Мастер по ремонту обуви',0],['Почтальон',0],['Бортпроводник',0],['Судья',0],['Социолог',0],['Палеонтолог',0],['Физик-ядерщик',0],['Специалист по водоочистке',0],['Технолог пищевого производства',0],['Электронщик',0],['Специалист по радиационной защите',0],
+      ['Профессиональный дегустатор соусов',1],['Ведущий свадеб и мероприятий',1],['Тестировщик компьютерных игр',1],['Смотритель маяка',0],['Комментатор спортивных матчей',1],['Профессиональный организатор очередей',1],['Мемолог и архивариус интернета',1],['Тренер по йоге для собак',1],['Искатель носков в стиральной машине',1],['Эксперт по драконам в отставке',1],['Укротитель офисных принтеров',1],['Переводчик с кошачьего на дипломатический',1],['Специалист по драматическим вздохам',1],['Мастер по запутыванию наушников',1],['Хранитель потерянных медиаторов',1],['Консультант по эпичным появлениям в дверях',1]
+    ],
+    health:[
+      ['Полностью здоров(а)',0],['Аллергия на пыльцу',0],['Близорукость, нужны очки',0],['Старая травма колена',0],['Астма, есть ингалятор',0],['Сломана рука, срастается',0],['Проблемы со спиной',0],['Сильная дальнозоркость',0],['Диабет, есть запас инсулина на месяц',0],['Глухота на одно ухо',0],['Хроническая мигрень',0],['Хорошая физическая форма',0],['Слабый иммунитет',0],['Нуждается в ежедневных лекарствах',0],['Потеряна часть слуха',0],['Выносливость выше среднего',0],['Непереносимость лактозы',0],['Здоров(а), но быстро устаёт',0],['Старая травма плеча',0],['Панические атаки в замкнутом пространстве',0],
+      ['Аллергия на укусы насекомых',0],['Плохое зрение в темноте',0],['Повышенное давление, нужны таблетки',0],['Перенёс(ла) сложную операцию, полностью восстановился(ась)',0],['Сильная укачиваемость',0],['Не различает некоторые цвета',0],['Хрупкие зубы, нужна стоматологическая помощь',0],['Есть запас жизненно важных лекарств на полгода',0],['Непереносимость глютена',0],['Бессонница, спит по 4 часа',0],['Отличная координация и реакция',0],['Может долго обходиться без сна, но потом резко вырубается',0],['Часто простужается',0],['Периодически теряет голос',0],['Сильная аллергия на кошек',0],['Боится вида крови и падает в обморок',0],['Арахнофобия',0],
+      ['Хроническая икота при сильном волнении',1],['Аллергия на собственные неудачные шутки (по словам врача)',1],['Очень чувствителен(на) к холоду',0],['Идеальное здоровье, но храпит как трактор',1],['Заражён(а) внезапным приступом драматизма',1],['Мгновенно засыпает под монотонные споры',1],['Реакция на слово «отчёт» вызывает зевоту',1],['Не переносит тишину дольше двух минут',1],['Сверхъестественное чутьё на свежую выпечку',1],['Повышенная тяга к спорам о пустяках',1]
+    ],
+    hobbies:[
+      ['Пешие походы',0],['Рыбалка',0],['Садоводство',0],['Шахматы',0],['Настольные игры',0],['Кулинария',0],['Плавание',0],['Бег на длинные дистанции',0],['Ремонт техники',0],['Игра на гитаре',0],['Чтение научной фантастики',0],['Радиолюбительство',0],['Стрельба из лука',0],['Скалолазание',0],['Йога',0],['Фотография',0],['Оригами',0],['Танцы',0],['Изучение языков',0],['Коллекционирование монет',0],['Вязание',0],['Наблюдение за звёздами',0],['Велоспорт',0],['Охота за грибами',0],['Робототехника',0],['Плотницкое дело',0],['Первая помощь',0],['Походы на байдарках',0],['Разведение растений',0],['Историческая реконструкция',0],
+      ['Пчеловодство',0],['Домашнее сыроварение',0],['Конструирование моделей',0],['Картография',0],['Выращивание грибов',0],['Ремонт велосипедов',0],['Театральная импровизация',0],['Пение в хоре',0],['Бальные танцы',0],['Настройка радиоприёмников',0],['Изучение минералов',0],['Создание мебели',0],['Рисование комиксов',0],['Полевые наблюдения за животными',0],['Каякинг',0],['Спелеология',0],['Фехтование',0],['Бег с препятствиями',0],['Плетение корзин',0],['Выпечка хлеба на закваске',0],['Сбор дождевой воды',0],['Создание полезных приложений',0],['Переплёт книг',0],['Мыловарение',0],['Реставрация старых вещей',0],['Сборка и ремонт дронов',0],['Поиск следов животных',0],['Сочинение песен',0],['Коллекционирование магнитов из поездок',0],['Дайвинг',0],['Локпикинг',0],['Бушкрафт',0],
+      ['Комментирование всего, что происходит вокруг',1],['Соревнования по скоростному складыванию носков',1],['Устраивает пафосные речи в пустой комнате',1],['Сочиняет эпические баллады о каждом походе на кухню',1],['Придумывает планы побега из любой очереди',1],['Сортирует скрепки по размеру и настроению',1],['Озвучивает шаги прохожих в голове',1],['Коллекционирует смешные вывески',1]
+    ],
+    baggage:[
+      ['Аптечка первой помощи',0],['Набор инструментов',0],['Запас еды на 3 дня',0],['Фильтр для воды',0],['Семена овощей и зелени',0],['Спальный мешок',0],['Рация с солнечной батареей',0],['Охотничий нож',0],['Канистра с топливом',0],['Карта местности и компас',0],['Ящик консервов',0],['Набор посуды',0],['Портативная электростанция',0],['Рюкзак с тёплой одеждой',0],['Рыболовные снасти',0],['Верёвка и карабины',0],['Набор книг по медицине',0],['Палатка на двоих',0],['Запас батареек',0],['Комплект ручных инструментов',0],['Фонарик и запас аккумуляторов',0],['Семейный фотоальбом',0],['Набор семян и удобрений',0],['Портативная солнечная панель',0],['Два противогаза',0],['Набор для ремонта обуви',0],['Пустой чемодан с секретным отделением',0],['Питомец — кошка в переноске',0],['Питомец — небольшая собака',0],['Большой запас чистой воды',0],
+      ['Портативная газовая горелка и 4 баллона',0],['Небольшой генератор без топлива',0],['Комплект для выращивания микрозелени',0],['Ручной насос для воды',0],['Термос на 3 литра',0],['Набор швейных принадлежностей',0],['Складной велосипед',0],['Профессиональный бинокль',0],['Солнечная зарядка для телефона',0],['Старый ноутбук с офлайн-библиотекой',0],['Большой запас туалетной бумаги',0],['Коробка семян редких растений',0],['Пять килограммов шоколада',0],['Детектор утечки газа',0],['Комплект для ремонта труб',0],['Переносной радиоприёмник',0],['Набор книг по психологии',0],['Музыкальная колонка и 200 часов музыки',0],['Гитара без одной струны',0],['Дозиметр',0],['Гидрокостюм',0],
+      ['Костюм талисмана футбольной команды',1],['Огромный плюшевый медведь',1],['Запас кофе на полгода',0],['Набор специй и острых соусов',0],['Профессиональная кофемашина без инструкции',1],['Складной стол и 4 стула',0],['Пакет загадочных ключей без подписей',0],['Мешок картошки и ручная тёрка',0],['Коллекция настольных игр',0],['Караоке-микрофон с одной песней',1],['Чемодан носков, все разные',1],['Свиток с надписью «Не открывать» (внутри пусто)',1],['Поясная сумка с 40 стикерами',1],['Надувной круг с блёстками',1],['Коробка с надписью «Срочно, но не сейчас»',1]
+    ],
+    facts:[
+      ['Знает азбуку Морзе',0],['Провёл(а) год в экспедиции',0],['Умеет ориентироваться по звёздам',0],['Был(а) чемпионом города по плаванию',0],['Знает три языка',0],['Однажды выжил(а) в лесу неделю',0],['Может починить почти любую бытовую технику',0],['Боится темноты',0],['Не умеет плавать',0],['Служил(а) в армии',0],['Умеет сохранять спокойствие в кризисе',0],['Однажды выиграл(а) крупную научную олимпиаду',0],['Знает основы радиосвязи',0],['Может определить съедобные растения',0],['Никогда не жил(а) за городом',0],['Обладает фотографической памятью на числа',0],['Побывал(а) в 20 странах',0],['Умеет быстро находить общий язык с людьми',0],['Не переносит вид крови',0],['В детстве жил(а) в деревне',0],['Может починить двигатель',0],['Знает несколько способов добыть огонь',0],['Однажды заблудился(ась) в горах',0],['Имеет опыт волонтёрства в спасательной службе',0],['Способен(на) не спать двое суток',0],['Никому не рассказывает о своём прошлом',0],['Умеет играть на нескольких музыкальных инструментах',0],['Победил(а) в телешоу',0],['Знает основы программирования',0],['Умеет дрессировать животных',0],
+      ['Может назвать столицы 50 стран',0],['Умеет доить корову',0],['Знает язык жестов',0],['Однажды спас(ла) человека на воде',0],['Владеет навыками первой помощи',0],['Победил(а) в региональном конкурсе изобретателей',0],['Умеет читать бумажные карты без навигатора',0],['Работал(а) в ночную смену больше года',0],['Может определить время без часов',0],['Умеет чинить молнию на одежде',0],['Знает основы консервирования продуктов',0],['Однажды провёл(а) ночь в заброшенном здании',0],['Имеет опыт ухода за младенцами',0],['Умеет управлять трактором',0],['Может отличить ядовитые грибы от съедобных',0],['Знает несколько методов очистки воды',0],['Умеет быстро запоминать лица',0],['Есть водительские права нескольких категорий',0],['Однажды оказался(ась) на телевидении случайно',0],['Выиграл(а) марафон настольных игр',0],
+      ['Никогда не проигрывал(а) в камень-ножницы-бумага (утверждает)',1],['Знает все серии любимого сериала наизусть',1],['Однажды случайно попал(а) на чужую свадьбу и остался(ась) до торта',1],['Умеет говорить с голубями, но не гарантирует результат',1],['Может уснуть практически в любом месте',0],['Держит рекорд семьи по поеданию пельменей',1],['Однажды неделю жил(а) без смартфона добровольно',0],['Всегда носит с собой запасную ложку',1],['Помнит пароль от Wi-Fi соседей, но не свой',1],['Умеет торжественно открывать банки',1],['Однажды поспорил(а) с автоответчиком и проиграл(а)',1],['Умеет делать идеальный бутерброд с закрытыми глазами',1]
+    ],
+    catastrophes:[
+      ['Ядерная зима','Над городами сомкнулась плотная завеса пепла, ветер несёт ледяную пыль и опасный радиационный фон, а дороги укрыты серым снегом. Вам предстоит пробыть в бункере 1 год, пока радиационный фон и стужа не отступят настолько, что вы сможете впервые выйти наружу.',0],
+      ['Глобальное наводнение','Океаны и реки вышли из берегов, затопив долины и целые мегаполисы, оставив на поверхности лишь мутную воду и редкие островки суши. Проведите в бункере 1 год, пока штормы не утихнут и уровень воды не спадёт для первого выхода наружу.',0],
+      ['Смертельная пандемия','Невидимый вирус стремительно охватил регионы, превратив улицы и общественные места в зону строгой опасности и карантина. Проведите в бункере 1 год, пока волна заражений не пойдёт на спад и вы сможете впервые выйти наружу.',0],
+      ['Падение астероида','Мощный удар сотряс земную кору, подняв в небо плотное облако пыли, которое надолго приглушило солнечный свет и нарушило привычный уклад жизни. Проведите в бункере 1 год, пока пыль не осядет и вы сможете впервые выйти наружу.',0],
+      ['Супервулкан','Пробудившийся гигант выбросил в атмосферу столб пепла и вулканических газов, погрузив окрестности в густые сумерки. Проведите в бункере 1 год, пока воздух снаружи не очистится и вы сможете впервые выйти наружу.',0],
+      ['Восстание машин','Автономные системы и сложная электроника вышли из-под контроля человека, сделав улицы и технику непредсказуемыми. Проведите в бункере 1 год, пока внешние системы не исчерпают себя и вы сможете впервые выйти наружу.',0],
+      ['Всемирный блэкаут','По всей планете погас свет, остановились насосы и прервалась связь — мир замер без привычной энергии. Проведите в бункере 1 год, пока всё не устаканится и вы сможете впервые выйти наружу.',0],
+      ['Ледниковый период','Резкое похолодание сковало землю глубокими морозами и снегами быстрее, чем природа успела перестроиться. Проведите в бункере 1 год, пока климат не станет мягче и вы сможете впервые выйти наружу.',0],
+      ['Опустынивание планеты','Долгая засуха иссушила водоёмы и плодородные земли, превратив прежние поля в сухую пыль и камень. Проведите в бункере 1 год, пока ситуация не устаканится и вы сможете впервые выйти наружу.',0],
+      ['Аномальная солнечная вспышка','Мощный выброс со звезды вывел из строя спутники и нарушил работу электроники на всей поверхности. Проведите в бункере 1 год, пока магнитные бури не утихнут и вы сможете впервые выйти наружу.',0],
+      ['Вторжение неизвестной формы жизни','На поверхности появились странные организмы, которые быстро меняют привычную среду вокруг убежища. Проведите в бункере 1 год, пока новая экосистема не устоится и вы сможете впервые выйти наружу.',0],
+      ['Глобальная война','Масштабные конфликты охватили мир, сделав любую вылазку на поверхность смертельно опасной. Проведите в бункере 1 год, пока буря снаружи не утихнет и вы сможете впервые выйти наружу.',0],
+      ['Токсичный туман','Тяжёлый ядовитый туман плотно укрыл землю, сделав открытый воздух опасным при каждом вдохе. Проведите в бункере 1 год, пока туман не рассеется и вы сможете впервые выйти наружу.',0],
+      ['Разрушение озонового слоя','Ослабленный защитный слой пропустил жёсткое излучение, из-за чего дневной свет снаружи обжигает всё незащищённое. Проведите в бункере 1 год, пока атмосфера не восстановится и вы сможете впервые выйти наружу.',0],
+      ['Пробуждение древнего вируса','Таяние и сдвиги пород высвободили забытый патоген, против которого у людей не было готовой защиты. Проведите в бункере 1 год, пока угроза не стихнет и вы сможете впервые выйти наружу.',0],
+      ['Землетрясения по всему миру','Череда мощных подземных толчков разрушила мосты, трассы и здания, оставив поверхность в руинах. Проведите в бункере 1 год, пока толчки не утихнут и вы сможете впервые выйти наружу.',0],
+      ['Кислотные дожди','С неба пошли едкие дожди, которые разъедают металл и загрязняют открытые источники воды. Проведите в бункере 1 год, пока осадки не прекратятся и вы сможете впервые выйти наружу.',0],
+      ['Исчезновение насекомых','Резкое исчезновение опылителей нарушило природный цикл и поставило под удар привычные урожаи. Проведите в бункере 1 год, пока всё не устаканится и вы сможете впервые выйти наружу.',0],
+      ['Массовая миграция населения','Огромные потоки людей в поисках спасения стянулись к уцелевшим районам — вокруг бункера бродит плотная толпа беженцев, способная случайно выдать укрытие или спровоцировать столкновения у входа. Проведите в бункере 1 год, пока волна не схлынет и вы сможете впервые выйти наружу.',0],
+      ['Сбой гравитации','На поверхности происходят странные колебания притяжения, из-за которых предметы и опоры ведут себя непредсказуемо. Проведите в бункере 1 год, пока колебания не утихнут и вы сможете впервые выйти наружу.',0],
+      ['Зомби-эпидемия','Улицы заполонили агрессивные заражённые, остро реагирующие на любой шум и движение вблизи. Проведите в бункере 1 год, пока угроза не ослабнет и вы сможете впервые выйти наружу.',0],
+      ['Вечная ночь','Неизвестное атмосферное явление скрыло солнце, погрузив поверхность в долгие холодные сумерки. Проведите в бункере 1 год, пока свет не вернётся и вы сможете впервые выйти наружу.',0],
+      ['Нашествие гигантских енотов','Стая крупных и наглых енотов захватила окрестности и требует дань едой и блестящими вещами. Проведите в бункере 1 год, пока еноты не найдут себе другое занятие и вы сможете впервые выйти наружу.',1],
+      ['Глобальный сбой автокоррекции','Все табло и вывески перепутались, а огни вокруг мигают странными знаками. Проведите в бункере 1 год, пока мир не перезагрузится и вы сможете впервые выйти наружу.',1],
+      ['Атака поющих роботов-пылесосов','Колонны домашних роботов выкатились на улицы и требуют идеальной чистоты вокруг. Проведите в бункере 1 год, пока у них не сядут батареи и вы сможете впервые выйти наружу.',1]
+    ],
+    catastropheEndings:{
+      'Ядерная зима':'Пепел и ледяной ветер наконец отступили, из-под серого настила пробилась первая зелень, а радиационный фон упал до безопасных значений. Команда выходит на поверхность, чтобы заново отстроить жизнь в очищенном мире.',
+      'Глобальное наводнение':'Большая вода отступила, обнажив уцелевшие возвышенности и берега, а воздух стал свежим и чистым. Выжившие спускаются к новой береговой линии, чтобы начать всё заново.',
+      'Смертельная пандемия':'Эпидемия пошла на убыль, улицы перестали быть зоной тревоги, а врачи и выжившие могут безопасно восстанавливать связи между людьми. Команда выходит наружу с твёрдыми правилами безопасности.',
+      'Падение астероида':'Пыльная завеса рассеялась, сквозь облака снова пробился тёплый солнечный свет, и природа начала оживать. Выжившие выходят на поверхность, чтобы исследовать обновлённую землю.',
+      'Супервулкан':'Вулкан затих, вулканический пепел осел, а небо над долиной снова стало светлым. Команда выходит наружу, чтобы возрождать почву и посевы.',
+      'Восстание машин':'Неуправляемые машины исчерпали заряд и замерли, а мир снова стал безопасным для человека. Выжившие выходят наружу, опираясь на собственные руки, смекалку и взаимовыручку.',
+      'Всемирный блэкаут':'Мир пережил долгую тишину без электричества, и люди научились ценить каждый ресурс и живое общение. Команда выходит наружу, чтобы шаг за шагом возвращать свет и жизнь.',
+      'Ледниковый период':'Сильные морозы отступили, весна растопила ледяные заторы, и под снегом показалась живая земля. Выжившие выходят навстречу новому тёплому сезону.',
+      'Опустынивание планеты':'Долгожданные дожди вернулись в иссушенные края, а найденные источники воды дали надежду на возрождение. Команда выходит наружу, чтобы беречь каждую каплю и растить урожай.',
+      'Аномальная солнечная вспышка':'Магнитные бури утихли, небо стало спокойным, и мир начал жить по новым, более надёжным правилам без лишней суеты. Выжившие выходят наружу, полагаясь на опыт и карту.',
+      'Вторжение неизвестной формы жизни':'Незнакомые существа нашли своё место в природе и перестали угрожать убежищу. Команда выходит наружу, чтобы осторожно сосуществовать с обновлённым миром.',
+      'Глобальная война':'Военная буря стихла, наступило долгожданное затишье, и люди потянулись к миру. Выжившие выходят наружу, чтобы строить спокойное будущее без вражды.',
+      'Токсичный туман':'Ядовитый туман развеялся, ветер унёс остатки гари, и воздух снова стал пригодным для дыхания. Команда выходит наружу под чистое небо.',
+      'Разрушение озонового слоя':'Защитный слой атмосферы начал восстанавливаться, и дневной свет больше не несёт прежней угрозы. Выжившие выходят наружу, бережно защищая себя и друг друга.',
+      'Пробуждение древнего вируса':'Опасный патоген удалось сдержать, и угроза заражения осталась позади. Команда выходит наружу с накопленным опытом и крепкой дисциплиной.',
+      'Землетрясения по всему миру':'Подземные толчки прекратились, земля обрела устойчивость, и на уцелевших склонах начинается новая жизнь. Выжившие выходят наружу, чтобы укреплять новые дома.',
+      'Кислотные дожди':'Едкие осадки прекратились, дожди снова стали чистыми, а природа начала смывать следы разрушений. Команда выходит наружу, чтобы восстанавливать воду и землю.',
+      'Исчезновение насекомых':'Жизнь в природе нашла новый баланс, а выверенные запасы и растения помогли пережить трудный год. Выжившие выходят наружу, чтобы беречь живую природу.',
+      'Массовая миграция населения':'Толпы переселенцев разошлись по новым местам, вокруг убежища стало тихо и спокойно. Команда выходит наружу, чтобы обустроить своё безопасное поселение.',
+      'Сбой гравитации':'Притяжение выровнялось, мир вновь обрел твёрдую опору под ногами, а хаос остался в прошлом. Выжившие выходят наружу в спокойный и предсказуемый мир.',
+      'Зомби-эпидемия':'Опасность на улицах сошла на нет, а тишина больше не означает страх. Команда выходит наружу, чтобы вернуть людям нормальную жизнь.',
+      'Вечная ночь':'Долгая ночь отступила, на горизонте забрезжил рассвет, и свет снова вернулся к людям. Выжившие выходят наружу под первые лучи солнца.',
+      'Нашествие гигантских енотов':'Еноты увлеклись новыми трофеями и оставили окрестности в покое. Команда выходит наружу под смех и облегчение, сохранив все припасы.',
+      'Глобальный сбой автокоррекции':'Экраны и вывески снова показывают понятные слова, а мир вернулся в норму. Выжившие выходят наружу с улыбкой и ясными планами.',
+      'Атака поющих роботов-пылесосов':'Батареи у роботов-уборщиков сели, и улицы наконец стали тихими и безопасными. Команда выходит наружу, чтобы жить по-своему.'
+    },
+    bunkerDiscoveries:[
+      ['Подземная теплица','За герметичной дверью нашлась теплица с лампами и гидропоникой, но насос полива работает с перебоями.',0],
+      ['Запас еды на ещё 1 человека','В дальнем отсеке найден сухой паёк ещё на одного жителя, но кислород на него не рассчитан.',0],
+      ['Запас кислорода на ещё 1 человека','Обнаружен дополнительный баллон и система подачи кислорода на одного человека, но порция еды на него не предусмотрена.',0],
+      ['Медицинский отсек','Внутри есть стол, стерильная зона и инструменты, но часть лекарств просрочена.',0],
+      ['Запас топлива','Найден бак с топливом для генератора, но в одном шланге возможна утечка.',0],
+      ['Скрытая библиотека','Найдены бумажные книги по инженерии, медицине и сельскому хозяйству.',0],
+      ['Комната с животными','В отдельном отсеке живут пара коз и кур, но корм рассчитан ненадолго.',0],
+      ['Секретный склад консервов','Найден запас еды на дополнительные недели, но дверь на тугом замке.',0],
+      ['Резервный источник воды','Под полом обнаружена чистая скважина, но фильтры потребуют внимания.',0],
+      ['Зал для тренировок','Есть тренажёры для поддержания формы, но вентиляция там слабая.',0],
+      ['Радиорубка','На крыше установлена антенна для приёма дальних сигналов.',0],
+      ['Комната с настольными играми','Найден шкаф с играми, шахматами и головоломками.',0],
+      ['Сбой системы вентиляции','Одна шахта забилась, и воздух в части коридоров стал хуже.',0],
+      ['Тайная мастерская','Есть станки, сварка и металл для ремонта и поделок.',0],
+      ['Комната отдыха с сауной','Найден уютный блок с душем и парилкой, но он тратит много воды и энергии.',0],
+      ['Секретный запас сладостей','В нише спрятаны шоколад, мёд и сгущёнка.',0],
+      ['Комната-караоке с одной песней','В отсеке стоит пульт и микрофон, где играет только один хит по кругу.',1],
+      ['Тайный шкаф с костюмами супергероев','Внутри лежат плащи и маски разной степени потрёпанности.',1]
+    ],
+    catastropheEvents:{
+      'Ядерная зима':[
+        ['Радиоактивная пыль на шлюзе','После ветра на внешней гермодвери осела радиоактивная пыль, и при открытии она может попасть внутрь.',0],
+        ['Промерзание внешней стены','Из-за сильного мороза на одной стене появился иней и пошла трещина в утеплении.',0],
+        ['Сбой дозиметра','Прибор замера радиации начал показывать скачки — непонятно, безопасно ли проверять шлюз.',0],
+        ['Отравление пеплом в воздухе','Микрочастицы пепла просочились через слабый стык вентиляции.',0],
+        ['Выход из строя обогревателя','Один из обогревателей в жилой зоне перестал греть посреди ледяной ночи.',0]
+      ],
+      'Глобальное наводнение':[
+        ['Прорыв воды в нижнем отсеке','Вода начала просачиваться через уплотнитель нижнего люка.',0],
+        ['Загрязнение питьевой воды','В воду попала муть и ил — пить её без очистки опасно.',0],
+        ['Короткое замыкание от сырости','Конденсат на стенах вызвал искрение в распределительной коробке.',0],
+        ['Сырость и плесень в спальном блоке','Из-за высокой влажности на стенах появился опасный налёт.',0],
+        ['Потеря ориентира под водой','Уровень воды изменился, и старые метки у выхода скрылись.',0]
+      ],
+      'Смертельная пандемия':[
+        ['Первые симптомы у жителя','У одного из участников поднялся жар и начался сухой кашель.',0],
+        ['Нарушение режима карантина','Кто-то зашёл в чистую зону без обработки и вызвал тревогу у всей группы.',0],
+        ['Нехватка средств дезинфекции','Запасы антисептиков и защиты быстро тают в тесном помещении.',0],
+        ['Паника из-за слухов о заразе','В комнате поползли тревожные догадки о скрытых симптомах.',0],
+        ['Проверка чистоты воздуха','Нужно убедиться, что вентиляция не разносит инфекцию по отсекам.',0]
+      ]
+    },
+    bunkerEvents:[
+      ['Авария системы очистки воды','Главный фильтр забит, вода пошла мутной, а запасов воды осталось всего на пару дней.',0],
+      ['Внезапный жар у двоих участников','У двоих поднялась температура и начался кашель.',0],
+      ['Искры и дым в щитовой','Загорелась проводка щита, отсек затянуло дымом.',0],
+      ['Стук в гермодверь снаружи','Снаружи стучат люди и просят еды или помощи.',0],
+      ['Угарный газ в жилом отсеке','Датчики зафиксировали угарный газ рядом с генератором.',0],
+      ['Плесень на части запасов','Часть крупы и овощей покрылась плесенью.',0],
+      ['Срыв нервов в замкнутом пространстве','Один из игроков впадает в панику и хочет открыть дверь.',0],
+      ['Подтопление технического этажа','Вода подбирается к оборудованию и припасам.',0],
+      ['Острая боль в боку у участника','Нужна срочная медицинская помощь до утра.',0],
+      ['Слабый сигнал по радиосвязи','В эфире прозвучал обрывок важного сообщения.',0],
+      ['Заклинил замок склада еды','Дверь продуктового отсека не открывается.',0],
+      ['Грызуны у проводов и припасов','В отсеках завелись мыши и крысы.',0],
+      ['Мало топлива для генератора','Топлива осталось на 48 часов.',0],
+      ['Нужна разведка снаружи','Важно оценить обстановку и не попасть в беду.',0],
+      ['Спор о справедливости пайков','Команда спорит, как делить еду и обязанности.',0],
+      ['Завал у запасного выхода','Проход присыпало обломками после толчка.',0],
+      ['Пищевое отравление','Несколько человек почувствовали тошноту и слабость.',0],
+      ['Попытка вскрыть вентиляцию снаружи','Незнакомцы пытаются добраться до внешнего люка.',0],
+      ['Спор о том, кто моет посуду','Вместо дела вспыхнул долгий спор из-за уборки.',1],
+      ['Засорился туалет в жилом отсеке','Слив заклинил прямо перед обсуждением.',1],
+      ['Турнир по камень-ножницы-бумага за десерт','Последний сладкий паёк разыгрывают честно.',1],
+      ['Потерялся ключ от кофейного шкафчика','Утро без кофе грозит ворчанием всей команды.',1]
+    ]
+  };
+
+  function defaultCatastropheEvents(catName){
+    return [
+      [`Угроза при сценарии «${catName}»`,'Внешние условия обострились, и убежищу требуется слаженное решение команды.',0],
+      [`Нехватка ресурсов при угрозе «${catName}»`,'Расход важных припасов вырос быстрее обычного, нужно перераспределить силы.',0],
+      [`Скрытый риск из-за «${catName}»`,'Неожиданная проблема в отсеке угрожает спокойствию и безопасности группы.',0],
+      [`Спор о тактике во время «${catName}»`,'Мнения разделились: рисковать ради выгоды или беречь ресурсы.',0],
+      [`Испытание выдержки в условиях «${catName}»`,'Усталость накапливается — важно не ошибиться в ключевой момент.',0]
+    ];
+  }
+
+  const CATEGORY_LABELS = {
+    jobs: 'Профессии',
+    health: 'Здоровье',
+    hobbies: 'Хобби',
+    baggage: 'Багаж',
+    facts: 'Факты',
+    catastrophes: 'Катастрофы',
+    bunkerDiscoveries: 'Секреты бункера',
+    bunkerEvents: 'События базы'
+  };
+
+  const prefs = {
+    theme: 'bunker',
+    funnyEnabled: false,
+    disabledIds: {}
+  };
+
+  const sessionGames = [];
+
+  function loadPrefs(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+      if(saved.theme) prefs.theme=saved.theme;
+      if(typeof saved.funnyEnabled==='boolean') prefs.funnyEnabled=saved.funnyEnabled;
+      if(saved.disabledIds && typeof saved.disabledIds==='object') prefs.disabledIds=saved.disabledIds;
+    }catch(e){}
+  }
+  function savePrefs(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); }catch(e){}
+  }
+  function applyTheme(theme){
+    prefs.theme=theme;
+    document.body.dataset.theme=theme;
+    document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active', b.dataset.theme===theme));
+    savePrefs();
+  }
+
+  function itemId(cat, idx){ return `${cat}:${idx}`; }
+  function isItemDisabled(cat, idx){ return Boolean(prefs.disabledIds[itemId(cat, idx)]); }
+  function isItemFunny(cat, rawEntry){
+    if(cat==='jobs' || cat==='health' || cat==='hobbies' || cat==='baggage' || cat==='facts') return Boolean(rawEntry[1]);
+    if(cat==='catastrophes') return Boolean(rawEntry[2]);
+    if(cat==='bunkerDiscoveries' || cat==='bunkerEvents') return Boolean(rawEntry[3]);
+    return false;
+  }
+
+  function getPoolForCategory(cat){
+    const arr=rawData[cat]||[];
+    const active=arr
+      .map((entry, idx)=>({entry, idx, funny:isItemFunny(cat, entry)}))
+      .filter(x=>!isItemDisabled(cat, x.idx) && (prefs.funnyEnabled || !x.funny));
+    if(active.length) return active.map(x=>x.entry);
+    const anyActive=arr.filter((_, idx)=>!isItemDisabled(cat, idx));
+    return anyActive.length ? anyActive : arr;
+  }
+
+  function hashSeedString(str){
+    let h=2166136261>>>0;
+    for(let i=0;i<str.length;i++){
+      h^=str.charCodeAt(i);
+      h=Math.imul(h,16777619);
+    }
+    return h>>>0;
+  }
+  function createRng(seedStr){
+    let a=hashSeedString(seedStr)||123456789;
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function generateSeedCode(players, capacity, funnyEnabled){
+    const randPart=Math.floor(Math.random()*0xFFFFFF).toString(36).toUpperCase().padStart(5,'0');
+    return `BNKR-${players}P-${capacity}C-${funnyEnabled?'F':'R'}-${randPart}`;
+  }
+  function parseSeedCode(raw){
+    const clean=String(raw||'').trim().toUpperCase();
+    const m=clean.match(/^BNKR-(\d{1,2})P-(\d{1,2})C-([FR])-([A-Z0-9]+)$/);
+    if(!m) return null;
+    const p=clamp(parseInt(m[1],10),4,16);
+    const c=clamp(parseInt(m[2],10),1,Math.max(1,p-1));
+    const f=m[3]==='F';
+    return { seed:clean, players:p, capacity:c, funnyEnabled:f };
+  }
+
+  function encodeRoleToShortCode(playerIdx, roleObj){
+    const pNum = clamp(playerIdx + 1, 1, 16);
+    const ageMatch = String(roleObj.bio || '').match(/(\d+)\s*лет/);
+    const ageVal = ageMatch ? clamp(parseInt(ageMatch[1], 10), 18, 80) : 30;
+    const ageOff = ageVal - 18;
+    const genBit = String(roleObj.bio || '').includes('женский') ? 1 : 0;
+
+    const jIdx = Math.max(0, rawData.jobs.findIndex(x=>x[0]===roleObj.job));
+    const hIdx = Math.max(0, rawData.health.findIndex(x=>x[0]===roleObj.health));
+    const hbIdx = Math.max(0, rawData.hobbies.findIndex(x=>x[0]===roleObj.hobby));
+    const bIdx = Math.max(0, rawData.baggage.findIndex(x=>x[0]===roleObj.baggage));
+    const fIdx = Math.max(0, rawData.facts.findIndex(x=>x[0]===roleObj.fact));
+
+    let packed = BigInt(ageOff);
+    packed = (packed << 1n) | BigInt(genBit);
+    packed = (packed << 8n) | BigInt(clamp(jIdx, 0, 255));
+    packed = (packed << 7n) | BigInt(clamp(hIdx, 0, 127));
+    packed = (packed << 7n) | BigInt(clamp(hbIdx, 0, 127));
+    packed = (packed << 7n) | BigInt(clamp(bIdx, 0, 127));
+    packed = (packed << 7n) | BigInt(clamp(fIdx, 0, 127));
+
+    const body = packed.toString(36).toUpperCase();
+    const sum = (pNum * 17 + ageOff * 31 + genBit * 13 + jIdx * 7 + hIdx * 11 + hbIdx * 19 + bIdx * 23 + fIdx * 29) % 36;
+    const chk = sum.toString(36).toUpperCase();
+    return `P${pNum}-${body}${chk}`;
+  }
+
+  function extractCodeFromInput(rawInput){
+    const txt = String(rawInput || '').trim();
+    const qMatch = txt.match(/[?&]code=([A-Za-z0-9-]+)/i);
+    if (qMatch) return qMatch[1].toUpperCase();
+    const pMatch = txt.match(/\b(P\d{1,2}-[0-9A-Z]{2,})\b/i);
+    if (pMatch) return pMatch[1].toUpperCase();
+    return txt.toUpperCase();
+  }
+
+  function decodeRoleFromShortCode(codeStr){
+    const norm = extractCodeFromInput(codeStr);
+    const m = norm.match(/^P(\d{1,2})-([0-9A-Z]{2,})$/);
+    if(!m) return null;
+
+    const pNum = clamp(parseInt(m[1], 10), 1, 16);
+    const full = m[2];
+    if(full.length < 2) return null;
+    const body = full.slice(0, -1);
+    const chkChar = full.slice(-1);
+
+    let packed = 0n;
+    for(const ch of body){
+      const d = parseInt(ch, 36);
+      if(!Number.isFinite(d)) return null;
+      packed = packed * 36n + BigInt(d);
+    }
+
+    const fIdx = Number(packed & 127n); packed >>= 7n;
+    const bIdx = Number(packed & 127n); packed >>= 7n;
+    const hbIdx = Number(packed & 127n); packed >>= 7n;
+    const hIdx = Number(packed & 127n); packed >>= 7n;
+    const jIdx = Number(packed & 255n); packed >>= 8n;
+    const genBit = Number(packed & 1n); packed >>= 1n;
+    const ageOff = Number(packed & 63n);
+
+    const expectedSum = (pNum * 17 + ageOff * 31 + genBit * 13 + jIdx * 7 + hIdx * 11 + hbIdx * 19 + bIdx * 23 + fIdx * 29) % 36;
+    if(expectedSum.toString(36).toUpperCase() !== chkChar) return null;
+
+    const ageVal = clamp(ageOff + 18, 18, 80);
+    const genderLabel = genBit === 1 ? 'женский' : 'мужской';
+
+    const jobItem = rawData.jobs[clamp(jIdx, 0, rawData.jobs.length - 1)];
+    const healthItem = rawData.health[clamp(hIdx, 0, rawData.health.length - 1)];
+    const hobbyItem = rawData.hobbies[clamp(hbIdx, 0, rawData.hobbies.length - 1)];
+    const baggageItem = rawData.baggage[clamp(bIdx, 0, rawData.baggage.length - 1)];
+    const factItem = rawData.facts[clamp(fIdx, 0, rawData.facts.length - 1)];
+
+    return {
+      code: norm,
+      playerIndex: pNum - 1,
+      name: (state.gameCreated && pNum - 1 < state.names.length) ? playerName(pNum - 1) : `Игрок ${pNum}`,
+      role: {
+        bio: `${ageVal} лет · ${genderLabel} пол`,
+        job: jobItem[0],
+        health: healthItem[0],
+        hobby: hobbyItem[0],
+        baggage: baggageItem[0],
+        fact: factItem[0]
+      }
+    };
+  }
+
+  function renderQrForCode(containerEl, captionEl, code){
+    const isHttp = /^https?:/i.test(window.location.protocol);
+    let payload = code;
+    let note = `Офлайн-QR с кодом ${code} (работает без интернета; отсканируйте и вставьте в «Я игрок»)`;
+    if (isHttp) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('code', code);
+        payload = u.toString();
+        note = `QR-код со ссылкой на персонажа (${code})`;
+      } catch (e) {}
+    }
+    containerEl.innerHTML = OfflineQR.toSvg(payload);
+    if (captionEl) captionEl.textContent = note;
+  }
+
+  let currentRng = Math.random;
+  const pick = arr => arr[Math.floor(currentRng()*arr.length)];
+  const randAge = () => Math.floor(currentRng()*63)+18;
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(currentRng()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+  // Безопасная подсветка терминов без вложенных <button> внутри <button>
+  function formatWithTerms(text, allowInteractive=true){
+    const raw=String(text);
+    const terms=Object.keys(TERM_GLOSSARY).sort((a,b)=>b.length-a.length);
+    const matches=[];
+    const lower=raw.toLowerCase();
+
+    for(const term of terms){
+      let pos=0;
+      while(pos<=lower.length-term.length){
+        const idx=lower.indexOf(term, pos);
+        if(idx===-1) break;
+        const before = idx===0 ? '' : lower[idx-1];
+        const after = idx+term.length>=lower.length ? '' : lower[idx+term.length];
+        const isLetter = ch => /[а-яёa-z0-9]/i.test(ch);
+        if(!isLetter(before) && !isLetter(after)){
+          const overlaps = matches.some(m=>!(idx+term.length<=m.start || idx>=m.end));
+          if(!overlaps){
+            matches.push({start:idx, end:idx+term.length, term});
+          }
+        }
+        pos=idx+1;
+      }
+    }
+
+    matches.sort((a,b)=>a.start-b.start);
+    let out='';
+    let cursor=0;
+    for(const m of matches){
+      out+=escapeHtml(raw.slice(cursor, m.start));
+      const piece=raw.slice(m.start, m.end);
+      if (allowInteractive) {
+        out+=`${escapeHtml(piece)}<span class="term-q" data-term="${escapeHtml(m.term)}" title="Что значит: ${escapeHtml(piece)}">?</span>`;
+      } else {
+        out+=escapeHtml(piece);
+      }
+      cursor=m.end;
+    }
+    out+=escapeHtml(raw.slice(cursor));
+    return out;
+  }
+
+  function openTermHelp(termKey){
+    const desc=TERM_GLOSSARY[termKey];
+    if(!desc) return;
+    $('termModalTitle').textContent=termKey.charAt(0).toUpperCase()+termKey.slice(1);
+    $('termModalText').textContent=desc;
+    $('termModal').classList.remove('hidden');
+  }
+
+  const state={
+    gameCreated:false,
+    outcomeLogged:false,
+    seed:'',
+    players:8,
+    capacity:4,
+    rounds:5,
+    roles:[],
+    names:[],
+    outStatus:[],
+    selectedOut:[],
+    decks:{},
+    dealt:0,
+    revealed:false,
+    alive:8,
+    roundsDone:0,
+    outCount:0,
+    tab:'roles',
+    timerTotal:30,
+    timerLeft:30,
+    timerRunning:false,
+    timerInterval:null,
+    catastrophe:null,
+    discoveryDeck:[],
+    bunkerRevealRound:-1,
+    bunkerRevealHistory:[],
+    justEliminatedPulse:false,
+    finalEventsQueue:[],
+    finalEventIndex:0,
+    finalEventsLog:[],
+    activeFinalEvent:null,
+    survivalMode:false,
+    survivalCount:0,
+    survivalSurvived:0,
+    soloShownMap:{}
+  };
+
+  function recordSessionGameOutcome(outcomeText){
+    if(!state.gameCreated || state.outcomeLogged) return;
+    state.outcomeLogged=true;
+    sessionGames.unshift({
+      catastrophe: state.catastrophe ? state.catastrophe[0] : 'Катастрофа',
+      outcome: outcomeText,
+      players: state.players,
+      seed: state.seed
+    });
+  }
+
+  function drawUnique(deckKey, cat){
+    if(state.decks[deckKey] && state.decks[deckKey].length>0) return state.decks[deckKey].pop()[0];
+    const fallback=getPoolForCategory(cat);
+    return fallback.length ? pick(fallback)[0] : '—';
+  }
+  function makeRole(){
+    return {
+      bio:`${randAge()} лет · ${currentRng()<.5?'мужской':'женский'} пол`,
+      job:drawUnique('jobs','jobs'),
+      health:drawUnique('health','health'),
+      hobby:drawUnique('hobbies','hobbies'),
+      baggage:drawUnique('baggage','baggage'),
+      fact:drawUnique('facts','facts')
+    };
+  }
+  function playerName(i){
+    const custom=state.names[i] && state.names[i].trim();
+    return custom ? custom : `Игрок ${i+1}`;
+  }
+  function aliveIndices(){
+    return state.roles.map((_, i)=>i).filter(i=>!state.outStatus[i]);
+  }
+  function syncAliveCount(){
+    state.alive=aliveIndices().length;
+  }
+  function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+
+  const ROUND_TABLE={
+    4:{votes:[0,0,0,1,1]},
+    5:{votes:[0,0,1,1,1]},
+    6:{votes:[0,0,1,1,1]},
+    7:{votes:[0,1,1,1,1]},
+    8:{votes:[0,1,1,1,1]},
+    9:{votes:[0,1,1,1,2]},
+    10:{votes:[0,1,1,1,2]},
+    11:{votes:[0,1,1,2,2]},
+    12:{votes:[0,1,1,2,2]},
+    13:{votes:[0,1,2,2,2]},
+    14:{votes:[0,1,2,2,2]},
+    15:{votes:[0,2,2,2,2]},
+    16:{votes:[0,2,2,2,2]}
+  };
+
+  function buildVotePlan(){
+    const base=(ROUND_TABLE[state.players]||ROUND_TABLE[8]).votes;
+    const targetOut=Math.max(0, state.players - state.capacity);
+    const currentSum=base.reduce((a,b)=>a+b,0);
+    if(currentSum===targetOut) return [...base];
+    const votes=[...base];
+    let diff=targetOut - currentSum;
+    if(diff>0){
+      for(let i=4;i>=1 && diff>0;i--){
+        const add=Math.min(diff, 2);
+        votes[i]+=add;
+        diff-=add;
+      }
+    } else {
+      for(let i=4;i>=1 && diff<0;i--){
+        const sub=Math.min(-diff, votes[i]);
+        votes[i]-=sub;
+        diff+=sub;
+      }
+    }
+    return votes;
+  }
+
+  function catastropheTasks(name){
+    const n=name.toLowerCase();
+    if(/навод|озер|вод/.test(n)) return 'Задачи: очистка и учёт воды, герметичность люков, защита от сырости и инфекций, готовность к водному выходу.';
+    if(/ядер|радиац|солнечн|блэкаут|машин|электрон/.test(n)) return 'Задачи: автономное питание, защита от радиации и скачков напряжения, ремонт оборудования, связь и медицина.';
+    if(/пандем|вирус|зомби|инфекц/.test(n)) return 'Задачи: строгий карантин и санитария, фильтрация воздуха, медикаменты, тишина и порядок внутри.';
+    if(/вулкан|пепел|туман|кислот|озон|астероид/.test(n)) return 'Задачи: герметичность и чистота воздуха, защита дыхания и кожи, экономный расход воды и еды.';
+    if(/ледник|холод|ночь/.test(n)) return 'Задачи: удержание тепла, экономия топлива, контроль угарного газа и калорийное питание.';
+    if(/засух|опустын|насеком/.test(n)) return 'Задачи: строгий учёт воды, выращивание пищи, бережное хранение семян и припасов.';
+    if(/землетряс|гравитац/.test(n)) return 'Задачи: прочность конструкций и креплений, свободные проходы, первая помощь и запас воды.';
+    if(/война|миграц|вторжен/.test(n)) return 'Задачи: скрытность и охрана периметра, переговоры или оборона, первая помощь и дисциплина.';
+    return 'Задачи: вода, еда, воздух и энергия, ремонт систем убежища, медицинская помощь и слаженность команды.';
+  }
+
+  function setSetupCatastrophe(){
+    currentRng = Math.random;
+    const pool=getPoolForCategory('catastrophes');
+    state.catastrophe=pick(pool.length?pool:rawData.catastrophes);
+    $('setupCatastropheTitle').textContent=state.catastrophe[0];
+    $('setupCatastropheText').innerHTML=formatWithTerms(state.catastrophe[1], true);
+    $('setupCatastropheFocus').innerHTML=`<strong>ЗАДАЧИ И УСЛОВИЯ</strong>${formatWithTerms(catastropheTasks(state.catastrophe[0]), true)}`;
+  }
+  function showCatastrophe(){
+    if(!state.catastrophe)return;
+    $('gameCatastropheTitle').textContent=state.catastrophe[0];
+    $('gameCatastropheText').innerHTML=formatWithTerms(state.catastrophe[1], true);
+    $('gameCatastropheFocus').innerHTML=`<strong>ЗАДАЧИ И УСЛОВИЯ</strong>${formatWithTerms(catastropheTasks(state.catastrophe[0]), true)}`;
+  }
+
+  function hideAllScreens(){
+    $('setupScreen').classList.add('hidden');
+    $('gameScreen').classList.add('hidden');
+    $('standaloneSettingsScreen').classList.add('hidden');
+    $('playerSoloScreen').classList.add('hidden');
+    $('gameFooter').style.display='none';
+    $('gameQuickActions').classList.add('hidden');
+  }
+  function showSetupScreen(){
+    stopTimer();
+    hideAllScreens();
+    $('setupScreen').classList.remove('hidden');
+    setSetupCatastrophe();
+    updateSetupLimits(true);
+  }
+  function showGameScreen(){
+    hideAllScreens();
+    $('gameScreen').classList.remove('hidden');
+    $('gameFooter').style.display='block';
+    $('gameQuickActions').classList.remove('hidden');
+    showTab(state.tab || 'roles');
+  }
+  function openSettingsOverlay(){
+    const returnTarget = !$('gameScreen').classList.contains('hidden') ? 'game' : 'setup';
+    state._settingsReturnTo = returnTarget;
+    hideAllScreens();
+    $('standaloneSettingsScreen').classList.remove('hidden');
+    mountSettingsInto($('standaloneSettingsHost'));
+  }
+  function openPlayerSoloOverlay(){
+    const returnTarget = !$('gameScreen').classList.contains('hidden') ? 'game' : 'setup';
+    state._playerReturnTo = returnTarget;
+    hideAllScreens();
+    $('playerSoloScreen').classList.remove('hidden');
+  }
+
+  function beginGame(customSeed=null){
+    state.seed = customSeed || generateSeedCode(state.players, state.capacity, prefs.funnyEnabled);
+    currentRng = createRng(state.seed);
+    state.gameCreated = true;
+    state.outcomeLogged = false;
+
+    const catPool=getPoolForCategory('catastrophes');
+    state.catastrophe = pick(catPool.length ? catPool : rawData.catastrophes);
+
+    state.decks={
+      jobs:shuffle([...getPoolForCategory('jobs')]),
+      health:shuffle([...getPoolForCategory('health')]),
+      hobbies:shuffle([...getPoolForCategory('hobbies')]),
+      baggage:shuffle([...getPoolForCategory('baggage')]),
+      facts:shuffle([...getPoolForCategory('facts')])
+    };
+    state.names=Array.from({length:state.players},()=>'');
+    state.outStatus=Array.from({length:state.players},()=>false);
+    state.selectedOut=[];
+    state.roles=Array.from({length:state.players},makeRole);
+    state.dealt=0;
+    state.revealed=false;
+    state.alive=state.players;
+    state.roundsDone=0;
+    state.outCount=buildVotePlan()[0]||0;
+    state.discoveryDeck=shuffle([...getPoolForCategory('bunkerDiscoveries')]);
+    state.bunkerRevealRound=-1;
+    state.bunkerRevealHistory=[];
+    state.justEliminatedPulse=false;
+    state.finalEventsQueue=[];
+    state.finalEventIndex=0;
+    state.finalEventsLog=[];
+    state.activeFinalEvent=null;
+    state.survivalMode=false;
+    state.survivalCount=0;
+    state.survivalSurvived=0;
+    state.soloShownMap={};
+    // Сначала раздача и просмотр карточек, затем голосование
+    state.tab='roles';
+
+    const otherCards=shuffle(['Биология','Здоровье','Хобби','Багаж','Факт']);
+    state.revealOrder=['Профессия', ...otherCards.slice(0,4)];
+
+    $('dealDone').classList.add('hidden');
+    $('roleReveal').classList.add('hidden');
+    $('dealCover').classList.remove('hidden');
+    $('statPlayers').textContent=state.players;
+    $('statAlive').textContent=state.alive;
+    $('statCapacity').textContent=state.capacity;
+
+    showGameScreen();
+    showCatastrophe();
+    showDealCover();
+    showTab('roles');
+    renderRounds();
+    resetTimer();
+  }
+
+  function updateSetupLimits(normalize=false){
+    const playerInput=$('players');
+    const capacityInput=$('capacity');
+    const rawPlayers=playerInput.value.trim();
+    if(rawPlayers===''){
+      $('roundHint').textContent='Введите количество игроков от 4 до 16.';
+      return;
+    }
+    let n=parseInt(rawPlayers,10);
+    if(!Number.isFinite(n)) return;
+    if(normalize){
+      n=clamp(n,4,16);
+      playerInput.value=String(n);
+    } else if(n<4 || n>16){
+      $('roundHint').textContent='Допустимо от 4 до 16 игроков.';
+      return;
+    }
+    const maxCap=Math.max(1, n-1);
+    capacityInput.max=String(maxCap);
+    let capRaw=capacityInput.value.trim();
+    let cap=capRaw===''?Math.max(1, Math.floor(n/2)):parseInt(capRaw,10);
+    if(!Number.isFinite(cap)) cap=Math.max(1, Math.floor(n/2));
+    if(!capacityInput.dataset.userEdited) cap=Math.max(1, Math.floor(n/2));
+    if(normalize){
+      cap=clamp(cap,1,maxCap);
+      capacityInput.value=String(cap);
+    } else if(cap>=1 && cap<=maxCap && !capacityInput.dataset.userEdited){
+      capacityInput.value=String(cap);
+    }
+    state.players=clamp(n,4,16);
+    state.capacity=clamp(cap,1,maxCap);
+    const votes=buildVotePlan();
+    $('roundHint').textContent=`Выбывает по раундам: ${votes.join(' / ')} чел. (в бункере останется ${state.capacity} из ${state.players}).`;
+  }
+  function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+  $('players').addEventListener('input',()=>{$('capacity').dataset.userEdited='';updateSetupLimits(false)});
+  $('players').addEventListener('blur',()=>updateSetupLimits(true));
+  $('capacity').addEventListener('input',()=>{$('capacity').dataset.userEdited='1';updateSetupLimits(false)});
+  $('capacity').addEventListener('blur',()=>updateSetupLimits(true));
+  updateSetupLimits(true);
+  $('rerollCatastrophe').addEventListener('click',()=>{setSetupCatastrophe();toast('Катастрофа выбрана')});
+  $('startGame').addEventListener('click',()=>{
+    updateSetupLimits(true);
+    state.players=+$('players').value;
+    state.capacity=+$('capacity').value;
+    state.rounds=5;
+    beginGame(null);
+  });
+
+  function copyTextSafe(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>toast(okMsg)).catch(()=>fallbackCopy(text, okMsg));
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.position='fixed';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    toast(okMsg);
+  }
+
+  function showDealCover(){
+    $('dealTitle').textContent=state.dealt<state.players?`${playerName(state.dealt)}, ваш выход`:'Раздача завершена';
+    $('dealCounter').textContent=`${playerName(Math.min(state.dealt,state.players-1))} (${Math.min(state.dealt+1,state.players)} из ${state.players})`;
+    $('dealProgress').style.width=(state.dealt/state.players*100)+'%';
+  }
+  $('revealRole').addEventListener('click',()=>{
+    if(state.dealt>=state.players)return;
+    const r=state.roles[state.dealt];
+    const code=encodeRoleToShortCode(state.dealt, r);
+    $('roleTitle').textContent=playerName(state.dealt);
+    $('dealNameInput').value=state.names[state.dealt]||'';
+    $('dealCharCode').textContent=code;
+    renderQrForCode($('dealQrContainer'), $('dealQrCaption'), code);
+    const fields=[['ПРОФЕССИЯ (1-Й КРУГ)',r.job,'profession'],['Биология',r.bio,'bio'],['Здоровье',r.health,''],['Хобби',r.hobby,''],['Багаж',r.baggage,''],['Факт',r.fact,'']];
+    $('roleGrid').innerHTML=fields.map(([l,v,c])=>`<div class="role ${c}"><div class="r-label"><span>${l}</span></div><div class="r-value">${formatWithTerms(v, true)}</div></div>`).join('');
+    $('dealCover').classList.add('hidden');$('roleReveal').classList.remove('hidden');state.revealed=true;
+  });
+  $('copyDealCharCode').addEventListener('click',()=>{
+    copyTextSafe($('dealCharCode').textContent, 'Код персонажа скопирован');
+  });
+  $('dealNameInput').addEventListener('input',e=>{
+    if(state.dealt<state.players){
+      state.names[state.dealt]=e.target.value;
+      $('roleTitle').textContent=playerName(state.dealt);
+    }
+  });
+  $('hideAndPass').addEventListener('click',()=>{
+    state.names[state.dealt]=$('dealNameInput').value.trim();
+    state.dealt++;state.revealed=false;$('roleReveal').classList.add('hidden');
+    if(state.dealt>=state.players){$('dealCover').classList.add('hidden');$('dealDone').classList.remove('hidden');$('dealProgress').style.width='100%'}else{$('dealCover').classList.remove('hidden');showDealCover()}
+  });
+  $('goRounds').addEventListener('click',()=>showTab('rounds'));
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+  function showTab(tab){
+    state.tab=tab;
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    ['roles','players','rounds','timer'].forEach(t=>$(t+'Tab').classList.toggle('hidden',t!==tab));
+    if(tab==='players')renderPlayerRoster();
+    if(tab==='rounds')renderRounds();
+  }
+
+  $('openTopSettingsBtn').addEventListener('click',openSettingsOverlay);
+  $('returnFromSettingsBtn').addEventListener('click',()=>{
+    if(state._settingsReturnTo==='game') showGameScreen();
+    else showSetupScreen();
+  });
+
+  $('openPlayerModeHeaderBtn').addEventListener('click',openPlayerSoloOverlay);
+  $('openPlayerModeHeroBtn').addEventListener('click',openPlayerSoloOverlay);
+  $('exitPlayerSoloBtn').addEventListener('click',()=>{
+    if(state._playerReturnTo==='game') showGameScreen();
+    else showSetupScreen();
+  });
+
+  function renderSoloCharacter(info){
+    if(!state.soloShownMap[info.code]) state.soloShownMap[info.code]={};
+    const shownSet=state.soloShownMap[info.code];
+    $('soloCharacterCard').classList.remove('hidden');
+    $('soloPlayerLabel').textContent=`ИГРОК ${info.playerIndex+1}`;
+    $('soloCharTitle').textContent=info.name;
+    $('soloCodeBadge').textContent=info.code;
+
+    const r=info.role;
+    const defs=[
+      {key:'job', label:'Профессия', val:r.job, cls:'profession'},
+      {key:'bio', label:'Биология', val:r.bio, cls:'bio'},
+      {key:'health', label:'Здоровье', val:r.health, cls:''},
+      {key:'hobby', label:'Хобби', val:r.hobby, cls:''},
+      {key:'baggage', label:'Багаж', val:r.baggage, cls:''},
+      {key:'fact', label:'Факт', val:r.fact, cls:''}
+    ];
+
+    $('soloRoleGrid').innerHTML=defs.map(d=>{
+      const isShown=Boolean(shownSet[d.key]);
+      return `<div class="role ${d.cls} ${isShown?'shown-card':''}" data-solo-key="${d.key}" style="cursor:pointer"><div class="r-label"><span>${d.label}</span>${isShown?'<span class="shown-pill">Уже показано</span>':''}</div><div class="r-value">${formatWithTerms(d.val, true)}</div></div>`;
+    }).join('');
+
+    $('soloRoleGrid').querySelectorAll('[data-solo-key]').forEach(card=>{
+      card.addEventListener('click',e=>{
+        if(e.target.closest('[data-term]')) return;
+        const k=card.dataset.soloKey;
+        shownSet[k]=!shownSet[k];
+        renderSoloCharacter(info);
+      });
+    });
+  }
+
+  $('loadSoloByCodeBtn').addEventListener('click',()=>{
+    const info=decodeRoleFromShortCode($('soloCodeInput').value);
+    if(!info){
+      toast('Проверьте код персонажа');
+      return;
+    }
+    renderSoloCharacter(info);
+    toast('Персонаж загружен');
+  });
+
+  let activeSettingsCat='jobs';
+  let settingsSearchQuery='';
+  let dictSearchQuery='';
+
+  function mountSettingsInto(hostEl){
+    const tpl=$('settingsTemplate');
+    hostEl.innerHTML='';
+    hostEl.appendChild(tpl.content.cloneNode(true));
+
+    const seedEl=hostEl.querySelector('[data-role="seedValue"]');
+    const copyBtn=hostEl.querySelector('[data-role="copySeedBtn"]');
+    const seedInput=hostEl.querySelector('[data-role="seedInput"]');
+    const applySeedBtn=hostEl.querySelector('[data-role="applySeedBtn"]');
+
+    if(state.gameCreated && state.seed){
+      seedEl.textContent=state.seed;
+      copyBtn.disabled=false;
+    } else {
+      seedEl.textContent='Игра ещё не создана';
+      copyBtn.disabled=true;
+    }
+
+    copyBtn.addEventListener('click',()=>{
+      if(!state.seed) return;
+      copyTextSafe(state.seed, 'Сид игры скопирован');
+    });
+
+    applySeedBtn.addEventListener('click',()=>{
+      const parsed=parseSeedCode(seedInput.value);
+      if(!parsed){
+        toast('Неверный формат сида');
+        return;
+      }
+      prefs.funnyEnabled=parsed.funnyEnabled;
+      savePrefs();
+      state.players=parsed.players;
+      state.capacity=parsed.capacity;
+      $('players').value=String(state.players);
+      $('capacity').value=String(state.capacity);
+      $('capacity').dataset.userEdited='1';
+      beginGame(parsed.seed);
+      toast('Игра сгенерирована по сиду');
+    });
+
+    hostEl.querySelectorAll('.theme-btn').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.theme===prefs.theme);
+      btn.addEventListener('click',()=>{
+        applyTheme(btn.dataset.theme);
+        mountSettingsInto(hostEl);
+        toast('Тема изменена');
+      });
+    });
+
+    const funnyBtn=hostEl.querySelector('[data-role="funnyToggle"]');
+    funnyBtn.textContent=prefs.funnyEnabled?'ВКЛ':'ВЫКЛ';
+    funnyBtn.classList.toggle('on', prefs.funnyEnabled);
+    funnyBtn.addEventListener('click',()=>{
+      prefs.funnyEnabled=!prefs.funnyEnabled;
+      savePrefs();
+      mountSettingsInto(hostEl);
+      toast(prefs.funnyEnabled?'Шуточные карточки добавлены':'Оставлен только обычный формат');
+    });
+
+    const pillsEl=hostEl.querySelector('[data-role="catPills"]');
+    pillsEl.innerHTML=Object.keys(CATEGORY_LABELS).map(cat=>`<button type="button" class="cat-pill ${cat===activeSettingsCat?'active':''}" data-cat="${cat}">${CATEGORY_LABELS[cat]}</button>`).join('');
+    pillsEl.querySelectorAll('[data-cat]').forEach(p=>p.addEventListener('click',()=>{
+      activeSettingsCat=p.dataset.cat;
+      mountSettingsInto(hostEl);
+    }));
+
+    const searchInput=hostEl.querySelector('[data-role="searchInput"]');
+    searchInput.value=settingsSearchQuery;
+    const clearSearchBtn=hostEl.querySelector('[data-role="clearSearch"]');
+    const itemListEl=hostEl.querySelector('[data-role="itemList"]');
+
+    function drawFilteredItems(){
+      const q=settingsSearchQuery.trim().toLowerCase();
+      const items=(rawData[activeSettingsCat]||[])
+        .map((entry, idx)=>({entry, idx}))
+        .filter(({entry})=>!q || entry[0].toLowerCase().includes(q));
+      if(!items.length){
+        itemListEl.innerHTML='<div class="empty">По этим буквам ничего не найдено.</div>';
+        return;
+      }
+      itemListEl.innerHTML=items.map(({entry, idx})=>{
+        const off=isItemDisabled(activeSettingsCat, idx);
+        const funny=isItemFunny(activeSettingsCat, entry);
+        const kindBadge=funny?'<span class="item-tag funny">Шутка</span>':'<span class="item-tag">Обычное</span>';
+        return `<button type="button" class="item-toggle-btn ${off?'off':''}" data-idx="${idx}"><span>${escapeHtml(entry[0])}</span><span style="display:flex;align-items:center;gap:6px">${kindBadge}<span class="item-tag">${off?'Выкл':'Вкл'}</span></span></button>`;
+      }).join('');
+      itemListEl.querySelectorAll('[data-idx]').forEach(btn=>btn.addEventListener('click',()=>{
+        const idx=+btn.dataset.idx;
+        const key=itemId(activeSettingsCat, idx);
+        prefs.disabledIds[key]=!prefs.disabledIds[key];
+        savePrefs();
+        drawFilteredItems();
+      }));
+    }
+
+    searchInput.addEventListener('input',e=>{
+      settingsSearchQuery=e.target.value;
+      drawFilteredItems();
+    });
+    clearSearchBtn.addEventListener('click',()=>{
+      settingsSearchQuery='';
+      searchInput.value='';
+      drawFilteredItems();
+    });
+    drawFilteredItems();
+
+    hostEl.querySelector('[data-role="resetCustom"]').addEventListener('click',()=>{
+      prefs.disabledIds={};
+      savePrefs();
+      drawFilteredItems();
+      toast('Все карточки включены');
+    });
+
+    const dictInput=hostEl.querySelector('[data-role="dictSearchInput"]');
+    dictInput.value=dictSearchQuery;
+    const clearDictBtn=hostEl.querySelector('[data-role="clearDictSearch"]');
+    const dictListEl=hostEl.querySelector('[data-role="dictList"]');
+
+    function drawDictItems(){
+      const dq=dictSearchQuery.trim().toLowerCase();
+      const entries=Object.entries(TERM_GLOSSARY).filter(([k,v])=>!dq || k.toLowerCase().includes(dq) || v.toLowerCase().includes(dq));
+      if(!entries.length){
+        dictListEl.innerHTML='<div class="empty">Термин по этим буквам не найден.</div>';
+        return;
+      }
+      dictListEl.innerHTML=entries.map(([k,v])=>{
+        const title=k.charAt(0).toUpperCase()+k.slice(1);
+        return `<div class="archive-entry"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(v)}</p></div>`;
+      }).join('');
+    }
+    dictInput.addEventListener('input',e=>{
+      dictSearchQuery=e.target.value;
+      drawDictItems();
+    });
+    clearDictBtn.addEventListener('click',()=>{
+      dictSearchQuery='';
+      dictInput.value='';
+      drawDictItems();
+    });
+    drawDictItems();
+
+    const histEl=hostEl.querySelector('[data-role="sessionHistoryList"]');
+    if(!sessionGames.length){
+      histEl.innerHTML='<div class="empty">Завершённых игр в этой сессии пока нет.</div>';
+    } else {
+      histEl.innerHTML=sessionGames.map(g=>`<div class="archive-entry"><strong>${escapeHtml(g.catastrophe)} — ${escapeHtml(g.outcome)}</strong><p>Игроков: ${g.players} · Сид: <code>${escapeHtml(g.seed)}</code></p><button type="button" class="btn secondary sm" style="margin-top:8px" data-copy-hist-seed="${escapeHtml(g.seed)}">Копировать сид игры</button></div>`).join('');
+      histEl.querySelectorAll('[data-copy-hist-seed]').forEach(btn=>btn.addEventListener('click',()=>{
+        copyTextSafe(btn.dataset.copyHistSeed, 'Сид игры скопирован');
+      }));
+    }
+
+    hostEl.querySelector('[data-role="openUpdates"]').addEventListener('click',()=>{
+      $('updatesModal').classList.remove('hidden');
+    });
+  }
+
+  $('openRulesBtn').addEventListener('click',()=>$('rulesModal').classList.remove('hidden'));
+  $('closeRulesBtn').addEventListener('click',()=>$('rulesModal').classList.add('hidden'));
+  $('rulesModal').addEventListener('click',e=>{if(e.target===$('rulesModal'))$('rulesModal').classList.add('hidden')});
+
+  $('closeUpdatesBtn').addEventListener('click',()=>$('updatesModal').classList.add('hidden'));
+  $('updatesModal').addEventListener('click',e=>{if(e.target===$('updatesModal'))$('updatesModal').classList.add('hidden')});
+
+  $('closeTermModalBtn').addEventListener('click',()=>$('termModal').classList.add('hidden'));
+  $('termModal').addEventListener('click',e=>{if(e.target===$('termModal'))$('termModal').classList.add('hidden')});
+
+  document.addEventListener('click',e=>{
+    const badge=e.target.closest('[data-term]');
+    if(badge){
+      e.preventDefault();
+      e.stopPropagation();
+      openTermHelp(badge.dataset.term);
+    }
+  });
+
+  $('shareAllCodesBtn').addEventListener('click',()=>{
+    if(!state.roles.length) return;
+    const lines=state.roles.map((r, i)=>{
+      const label = (state.names[i] && state.names[i].trim()) ? state.names[i].trim() : `Игрок ${i+1}`;
+      const code = encodeRoleToShortCode(i, r);
+      return `${label} - ${code}`;
+    });
+    copyTextSafe(lines.join('\n'), 'Список всех кодов скопирован');
+  });
+
+  let currentDetailIndex=0;
+  function renderPlayerRoster(){
+    syncAliveCount();
+    $('statAlive').textContent=state.alive;
+    const host=$('playerRoster');
+    host.innerHTML=state.roles.map((r,i)=>{
+      const isOut=state.outStatus[i];
+      const code=encodeRoleToShortCode(i, r);
+      const badge=isOut?'<span class="badge-status badge-out">Выбыл · параметры вскрыты</span>':'<span class="badge-status badge-in">В игре</span>';
+      return `<div class="player-row-wrap"><button class="player-entry ${isOut?'out':''}" data-player="${i}" type="button"><span><strong>${escapeHtml(playerName(i))}${badge}</strong><small>${formatWithTerms(r.job, false)}</small><span class="player-code-line">Код: <strong>${escapeHtml(code)}</strong></span></span><span class="arrow">›</span></button><button class="status-toggle" data-toggle-out="${i}" type="button" ${isOut?'disabled':''}>${isOut?'Выбыл':'Выгнать'}</button></div>`;
+    }).join('');
+    host.querySelectorAll('[data-player]').forEach(btn=>btn.addEventListener('click',()=>openPlayerDetail(+btn.dataset.player)));
+    host.querySelectorAll('[data-toggle-out]').forEach(btn=>btn.addEventListener('click',()=>{
+      const idx=+btn.dataset.toggleOut;
+      if(state.outStatus[idx]) return;
+      state.outStatus[idx]=true;
+      syncAliveCount();
+      $('statAlive').textContent=state.alive;
+      renderPlayerRoster();
+      toast(`${playerName(idx)} выбыл и вскрыл параметры`);
+    }));
+    $('playerDetail').classList.add('hidden');host.classList.remove('hidden');
+  }
+  function openPlayerDetail(i){
+    const r=state.roles[i];if(!r)return;
+    currentDetailIndex=i;
+    const code=encodeRoleToShortCode(i, r);
+    $('playerDetailTitle').textContent=playerName(i);
+    $('detailNameInput').value=state.names[i]||'';
+    $('detailCharCode').textContent=code;
+    renderQrForCode($('detailQrContainer'), $('detailQrCaption'), code);
+    const fields=[['ПРОФЕССИЯ',r.job,'profession'],['Биология',r.bio,'bio'],['Здоровье',r.health,''],['Хобби',r.hobby,''],['Багаж',r.baggage,''],['Факт',r.fact,'']];
+    $('playerDetailGrid').innerHTML=fields.map(([l,v,c])=>`<div class="role ${c}"><div class="r-label"><span>${l}</span></div><div class="r-value">${formatWithTerms(v, true)}</div></div>`).join('');
+    $('playerRoster').classList.add('hidden');$('playerDetail').classList.remove('hidden');
+  }
+  $('copyDetailCharCode').addEventListener('click',()=>{
+    copyTextSafe($('detailCharCode').textContent, 'Код персонажа скопирован');
+  });
+  $('saveDetailName').addEventListener('click',()=>{
+    state.names[currentDetailIndex]=$('detailNameInput').value.trim();
+    $('playerDetailTitle').textContent=playerName(currentDetailIndex);
+    showDealCover();
+    toast('Имя игрока сохранено');
+  });
+  $('closePlayerDetail').addEventListener('click',()=>{$('playerDetail').classList.add('hidden');renderPlayerRoster()});
+  $('playersBack').addEventListener('click',()=>showTab('rounds'));
+
+  function isCurrentRoundDiscoveryDone(){
+    return state.bunkerRevealRound === state.roundsDone;
+  }
+
+  function renderBunkerDiscovery(){
+    const current=state.bunkerRevealHistory.find(entry=>entry.round===state.roundsDone);
+    const last=state.bunkerRevealHistory[state.bunkerRevealHistory.length-1];
+    const shown=current || last;
+    const revealed=Boolean(shown);
+    const canRevealNow = !current && state.roundsDone<5;
+
+    $('bunkerDiscoveryPanel').classList.toggle('need-attention', canRevealNow);
+    $('bunkerLocked').classList.toggle('hidden',revealed);
+    $('bunkerRevealed').classList.toggle('hidden',!revealed);
+    $('revealBunker').classList.toggle('hidden',!canRevealNow);
+
+    if(revealed){
+      const item=shown.item;
+      $('bunkerRoundStamp').textContent=current?`ФАКТ РАУНДА ${current.round+1}`:`ПОСЛЕДНИЙ ФАКТ · РАУНД ${shown.round+1}`;
+      $('bunkerTitle').innerHTML=formatWithTerms(item[0], true);
+      $('bunkerDescription').innerHTML=formatWithTerms(item[1], true);
+    }
+    const archive=$('bunkerHistory');
+    archive.innerHTML=state.bunkerRevealHistory.length?state.bunkerRevealHistory.map(e=>`<div class="archive-entry"><small>РАУНД ${e.round+1}</small><strong>${escapeHtml(e.item[0])}</strong><p>${formatWithTerms(e.item[1], true)}</p></div>`).join(''):'<div class="empty">Пока ничего не обнаружено.</div>';
+    if(canRevealNow){
+      $('revealBunker').textContent=`Открыть факт о бункере · раунд ${state.roundsDone+1} из 5`;
+      if(last){
+        $('bunkerLocked').innerHTML=`Предыдущий факт: <strong>${escapeHtml(last.item[0])}</strong>. Откройте факт для текущего раунда, чтобы можно было перейти дальше.`;
+      }
+    }
+  }
+  $('revealBunker').addEventListener('click',()=>{
+    if(state.roundsDone>=5 || state.bunkerRevealRound===state.roundsDone)return;
+    const item=state.discoveryDeck[state.roundsDone % state.discoveryDeck.length];
+    state.bunkerRevealRound=state.roundsDone;
+    state.justEliminatedPulse=false;
+    state.bunkerRevealHistory.push({round:state.roundsDone,item});
+    renderRounds();
+    toast('Факт о бункере открыт!');
+  });
+
+  function renderEliminatedPicker(){
+    const picker=$('eliminatedPicker');
+    const maxRemovable=Math.max(0, state.alive - state.capacity);
+    state.outCount=clamp(state.outCount, 0, Math.min(2, maxRemovable));
+    $('outCount').textContent=state.outCount;
+
+    if(state.outCount===0){
+      $('roundElimHint').textContent='В этом раунде никто не выбывает.';
+      $('eliminationControls').classList.add('hidden');
+      $('noEliminationNote').classList.remove('hidden');
+      state.selectedOut=[];
+      return;
+    }
+
+    $('eliminationControls').classList.remove('hidden');
+    $('noEliminationNote').classList.add('hidden');
+    $('roundElimHint').textContent=`Выбывает в этом раунде: ${state.outCount} ${state.outCount===1?'человек':'человека'}. Отметьте их ниже.`;
+
+    state.selectedOut=state.selectedOut.filter(idx=>!state.outStatus[idx]).slice(0, state.outCount);
+
+    picker.innerHTML=state.roles.map((r, idx)=>{
+      const alreadyOut=state.outStatus[idx];
+      const picked=state.selectedOut.includes(idx);
+      return `<button type="button" class="pick-player-btn ${alreadyOut?'disabled':''} ${picked?'selected':''}" data-pick="${idx}" ${alreadyOut?'disabled':''}><span><strong>${escapeHtml(playerName(idx))}</strong><span class="muted" style="font-size:11px;margin-left:6px">${escapeHtml(r.job)}</span></span><span>${alreadyOut?'Уже выбыл':picked?'✓ Выбывает':'Выбрать'}</span></button>`;
+    }).join('');
+
+    picker.querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>{
+      const idx=+btn.dataset.pick;
+      if(state.outStatus[idx] || state.outCount===0) return;
+      if(state.selectedOut.includes(idx)){
+        state.selectedOut=state.selectedOut.filter(x=>x!==idx);
+      } else {
+        if(state.selectedOut.length >= state.outCount){
+          state.selectedOut.shift();
+        }
+        state.selectedOut.push(idx);
+      }
+      renderEliminatedPicker();
+    }));
+  }
+
+  function openedParametersSummaryText(){
+    const roundsCount = Math.min(state.roundsDone, state.revealOrder ? state.revealOrder.length : 0);
+    const opened = (state.revealOrder || []).slice(0, roundsCount);
+    const discoveriesCount = state.bunkerRevealHistory.length;
+    const paramsPart = opened.length
+      ? `Параметры, которые открывались за игру: <strong>${escapeHtml(opened.join(', '))}</strong>.`
+      : 'Опирайтесь на параметры, уже открытые в ходе партии.';
+    const discPart = discoveriesCount
+      ? `Открыто фактов о бункере: <strong>${discoveriesCount}</strong>.`
+      : '';
+    return `<strong>ОТКРЫТЫЕ В ИГРЕ ПАРАМЕТРЫ:</strong> ${paramsPart} ${discPart}`;
+  }
+
+  function buildThreeFinalEvents(){
+    const catName=state.catastrophe ? state.catastrophe[0] : '';
+    const customCatArr=(rawData.catastropheEvents[catName] || defaultCatastropheEvents(catName))
+      .map(item=>[item[0], item[1], true]);
+    const pickedCatEvent = pick(shuffle([...customCatArr]));
+    const generalPool=shuffle([...getPoolForCategory('bunkerEvents')]);
+    const twoGeneral=generalPool.slice(0,2);
+    return shuffle([pickedCatEvent, ...twoGeneral]);
+  }
+
+  function pickSurvivalEvent(){
+    const catName=state.catastrophe ? state.catastrophe[0] : '';
+    const customCatArr=(rawData.catastropheEvents[catName] || defaultCatastropheEvents(catName))
+      .map(item=>[item[0], item[1], true]);
+    const generalPool=getPoolForCategory('bunkerEvents');
+    const combined=shuffle([...customCatArr, ...generalPool]);
+    return pick(combined);
+  }
+
+  function uniqueCatastropheWorldEnding(){
+    const catName=state.catastrophe ? state.catastrophe[0] : '';
+    return rawData.catastropheEndings[catName] || 'Внешний мир постепенно восстановился после долгих месяцев ожидания, и команда смогла выйти на поверхность с накопленным опытом и взаимовыручкой.';
+  }
+
+  function buildLiteraryEnding(isSuccess, modeLabel){
+    const catName=state.catastrophe ? state.catastrophe[0] : 'катастрофа';
+    const survivors=aliveIndices().map(i=>playerName(i));
+    const namesText=survivors.length ? survivors.join(', ') : 'участники';
+    const worldText=uniqueCatastropheWorldEnding();
+
+    if(isSuccess){
+      recordSessionGameOutcome('Успех');
+      return `<strong style="color:var(--accent2)">УСПЕШНЫЙ ИТОГ (${modeLabel})</strong><p style="margin:6px 0 0"><strong>В бункере:</strong> команда (${escapeHtml(namesText)}) успешно прошла испытания и сохранила убежище.</p><p style="margin:8px 0 0"><strong>Что происходит с миром:</strong> ${formatWithTerms(worldText, true)}</p>`;
+    }
+    recordSessionGameOutcome('Провал');
+    return `<strong style="color:var(--danger)">НЕУДАЧА (${modeLabel})</strong><p style="margin:6px 0 0">На фоне сценария «${escapeHtml(catName)}» команда (${escapeHtml(namesText)}) не справилась с ключевыми угрозами в финале (пройдено меньше 2 из 3 испытаний). Убежище не выдержало давления кризиса.</p>`;
+  }
+
+  function renderNoEventsOutcome(){
+    const survivors=aliveIndices().map(i=>playerName(i));
+    const namesText=survivors.length ? survivors.join(', ') : 'участники';
+    const worldText=uniqueCatastropheWorldEnding();
+    recordSessionGameOutcome('Успех (без испытаний)');
+    $('noEventsOutcomeCard').innerHTML=`<strong style="color:var(--accent2)">УСПЕШНЫЙ ИТОГ — БУНКЕР УКОМПЛЕКТОВАН</strong><p style="margin:6px 0 0">Вы укомплектовали бункер (остались: <strong>${escapeHtml(namesText)}</strong>) и решили не проходить финальные испытания.</p><p style="margin:8px 0 0"><strong>Что происходит с миром:</strong> ${formatWithTerms(worldText, true)}</p>`;
+  }
+
+  function drawNextEventItem(){
+    if(state.survivalMode){
+      state.activeFinalEvent=pickSurvivalEvent();
+    } else {
+      if(state.finalEventIndex >= state.finalEventsQueue.length) return;
+      state.activeFinalEvent=state.finalEventsQueue[state.finalEventIndex];
+      state.finalEventIndex++;
+    }
+    renderFinalEventsUI();
+  }
+
+  function renderFinalEventsUI(){
+    $('openedParamsHint').innerHTML=openedParametersSummaryText();
+    const ev=state.activeFinalEvent;
+    if(state.survivalMode){
+      $('eventsHeaderTitle').textContent=`РЕЖИМ ВЫЖИВАНИЯ · ИСПЫТАНИЕ ${state.survivalCount + 1}`;
+      $('eventsHeaderDesc').textContent='Жёсткий марафон из событий катастрофы и базы. Идёт, пока не завершите или не провалите испытание.';
+    } else {
+      const shownNum=Math.min(state.finalEventIndex || 1, 3);
+      $('eventsHeaderTitle').textContent=`Испытание ${shownNum} из 3`;
+      $('eventsHeaderDesc').textContent='Для успеха нужно пройти минимум 2 из 3 испытаний.';
+    }
+
+    if(ev){
+      const tag = ev[2] ? 'ОСОБОЕ СОБЫТИЕ КАТАСТРОФЫ' : 'СОБЫТИЕ ИЗ БАЗЫ';
+      $('currentEventWrap').innerHTML=`<div class="event-card"><div class="eyebrow">${tag}</div><h4>${escapeHtml(ev[0])}</h4><p>${formatWithTerms(ev[1], true)}</p></div>`;
+    } else {
+      $('currentEventWrap').innerHTML='';
+    }
+
+    const logEl=$('finalEventsLog');
+    if(state.finalEventsLog.length===0){
+      logEl.innerHTML='<div class="empty">Отметьте исход текущего испытания.</div>';
+    } else {
+      logEl.innerHTML=state.finalEventsLog.map((item,i)=>{
+        const badge=item.passed?'<span class="event-log-badge ev-ok">СПРАВИЛИСЬ</span>':'<span class="event-log-badge ev-fail">ПРОВАЛ</span>';
+        return `<div class="archive-entry"><small>СОБЫТИЕ ${i+1}${badge}</small><strong>${escapeHtml(item.event[0])}</strong><p>${formatWithTerms(item.event[1], true)}</p></div>`;
+      }).join('');
+    }
+  }
+
+  function finishSurvivalMode(reasonFailed){
+    state.survivalMode=false;
+    $('eventResolveRow').classList.add('hidden');
+    $('nextEventBtn').classList.add('hidden');
+    $('survivalControlsBox').classList.add('hidden');
+    $('afterThreeChoiceBox').classList.add('hidden');
+    const verdict=$('finalVerdictBox');
+    verdict.classList.remove('hidden');
+    const catName=state.catastrophe ? state.catastrophe[0] : 'катастрофа';
+    const scoreLine=`Вы продержались ${state.survivalSurvived} из ${state.survivalCount} испытаний в режиме выживания.`;
+    recordSessionGameOutcome(`Выживание: ${state.survivalSurvived}/${state.survivalCount}`);
+    const endLine = reasonFailed
+      ? `Очередное испытание в условиях сценария «${escapeHtml(catName)}» оказалось непреодолимым — суровый режим выживания всегда заканчивается тяжёлым исходом.`
+      : `Вы остановили марафон в условиях сценария «${escapeHtml(catName)}» — режим выживания всегда завершается суровым итогом из-за предельной нагрузки на убежище.`;
+    verdict.innerHTML=`<strong style="color:var(--danger)">КОНЕЦ РЕЖИМА ВЫЖИВАНИЯ</strong><p style="margin:6px 0 0"><strong>${escapeHtml(scoreLine)}</strong> ${endLine}</p>`;
+  }
+
+  function resolveFinalEvent(passed){
+    if(!state.activeFinalEvent) return;
+    state.finalEventsLog.push({event:state.activeFinalEvent,passed});
+    state.activeFinalEvent=null;
+
+    if(state.survivalMode){
+      state.survivalCount++;
+      if(passed) state.survivalSurvived++;
+      renderFinalEventsUI();
+      if(!passed){
+        finishSurvivalMode(true);
+        toast('Провал в режиме выживания');
+      } else {
+        $('eventResolveRow').classList.add('hidden');
+        $('nextEventBtn').classList.remove('hidden');
+        $('nextEventBtn').textContent='Следующее испытание выживания →';
+        toast('Испытание пройдено!');
+      }
+      return;
+    }
+
+    renderFinalEventsUI();
+    if(state.finalEventIndex < 3){
+      $('eventResolveRow').classList.add('hidden');
+      $('nextEventBtn').classList.remove('hidden');
+      $('nextEventBtn').textContent='Следующее испытание →';
+    } else {
+      $('eventResolveRow').classList.add('hidden');
+      $('nextEventBtn').classList.add('hidden');
+      $('afterThreeChoiceBox').classList.remove('hidden');
+    }
+  }
+
+  $('startFinalEvents').addEventListener('click',()=>{
+    $('finalChoiceBox').classList.add('hidden');
+    $('finalSkippedBox').classList.add('hidden');
+    $('finalEventsBox').classList.remove('hidden');
+    $('afterThreeChoiceBox').classList.add('hidden');
+    $('survivalControlsBox').classList.add('hidden');
+    $('finalVerdictBox').classList.add('hidden');
+    $('eventResolveRow').classList.remove('hidden');
+    $('nextEventBtn').classList.add('hidden');
+
+    currentRng = createRng(state.seed + '-FINAL');
+    state.finalEventsQueue = buildThreeFinalEvents();
+    state.finalEventIndex = 0;
+    state.finalEventsLog = [];
+    state.survivalMode = false;
+    drawNextEventItem();
+  });
+
+  $('skipFinalEvents').addEventListener('click',()=>{
+    $('finalChoiceBox').classList.add('hidden');
+    $('finalEventsBox').classList.add('hidden');
+    $('finalSkippedBox').classList.remove('hidden');
+    renderNoEventsOutcome();
+  });
+
+  $('eventPassBtn').addEventListener('click',()=>resolveFinalEvent(true));
+  $('eventFailBtn').addEventListener('click',()=>resolveFinalEvent(false));
+  $('nextEventBtn').addEventListener('click',()=>{
+    if(state.finalEventIndex>=3 && !state.survivalMode) return;
+    $('eventResolveRow').classList.remove('hidden');
+    $('nextEventBtn').classList.add('hidden');
+    drawNextEventItem();
+  });
+
+  $('showThreeVerdictBtn').addEventListener('click',()=>{
+    const wins=state.finalEventsLog.filter(x=>x.passed).length;
+    const success = wins >= 2;
+    $('afterThreeChoiceBox').classList.add('hidden');
+    const verdict=$('finalVerdictBox');
+    verdict.classList.remove('hidden');
+    verdict.innerHTML=buildLiteraryEnding(success, `пройдено ${wins} из 3`);
+  });
+
+  $('enterSurvivalModeBtn').addEventListener('click',()=>{
+    $('afterThreeChoiceBox').classList.add('hidden');
+    $('finalVerdictBox').classList.add('hidden');
+    $('survivalControlsBox').classList.remove('hidden');
+    $('eventResolveRow').classList.remove('hidden');
+    $('nextEventBtn').classList.add('hidden');
+    state.survivalMode=true;
+    state.survivalCount=0;
+    state.survivalSurvived=0;
+    currentRng = Math.random;
+    drawNextEventItem();
+    toast('Режим выживания запущен');
+  });
+
+  $('stopSurvivalModeBtn').addEventListener('click',()=>{
+    finishSurvivalMode(false);
+  });
+
+  function updateRoundActionTexts(){
+    if(state.roundsDone < 4){
+      $('completeRound').textContent=`Завершить ${state.roundsDone+1}-й круг и начать ${state.roundsDone+2}-й`;
+    } else {
+      $('completeRound').textContent='Завершить 5-й круг и укомплектовать бункер';
+    }
+  }
+
+  function renderRounds(){
+    syncAliveCount();
+    const votes=buildVotePlan();
+    const remainingNeed=Math.max(0, state.alive - state.capacity);
+    $('statAlive').textContent=state.alive;
+    $('roundAlive').textContent=state.alive;
+    $('roundNeed').textContent=remainingNeed;
+    $('roundLeft').textContent=Math.max(0,5-state.roundsDone);
+
+    const finished=state.roundsDone>=5;
+    $('roundActionPanel').classList.toggle('hidden',finished);
+    $('roundFinished').classList.toggle('hidden',!finished);
+    $('roundCurrent').classList.toggle('hidden',finished);
+
+    if(finished){
+      const survivors=aliveIndices().map(i=>playerName(i));
+      const namesText=survivors.length ? survivors.join(', ') : 'нет выживших';
+      $('finishText').innerHTML=`Завершены все 5 раундов. В бункере остаются: <strong>${escapeHtml(namesText)}</strong> (в игре ${state.alive} из ${state.players} при вместимости ${state.capacity}).`;
+      if(state.finalEventsLog.length===0 && !state.survivalMode && $('finalSkippedBox').classList.contains('hidden')){
+        $('finalChoiceBox').classList.remove('hidden');
+        $('finalEventsBox').classList.add('hidden');
+      }
+    } else {
+      const maxRemovable=Math.max(0, state.alive - state.capacity);
+      const suggested=clamp(votes[state.roundsDone] || 0, 0, Math.min(2, maxRemovable));
+      state.outCount=suggested;
+      const roundLabel=`${state.roundsDone+1} ИЗ 5`;
+      const cardName=state.revealOrder[state.roundsDone];
+      const roundRuleNote = state.roundsDone===0
+        ? '<strong>1-й круг — ОБЯЗАТЕЛЬНО РАССКАЗЫВАЮТ ПРОФЕССИЮ!</strong> Далее в каждом круге вскрывается ТОЛЬКО одна характеристика.'
+        : `В этом круге каждый вскрывает ТОЛЬКО одну информацию о себе: <strong>${cardName}</strong>.`;
+
+      $('roundCurrent').innerHTML=`<div class="eyebrow">ТЕКУЩИЙ КРУГ · ${roundLabel}</div><div class="big ${suggested===0?'zero':''}">${suggested}</div><div class="sub">${suggested===0?'в этом раунде по таблице никто не выбывает':suggested===1?'игрок выбывает по итогам открытого голосования':'игрока выбывают по итогам открытого голосования'}</div><div class="bunker-effect" style="margin-top:12px">${roundRuleNote}</div>`;
+      updateRoundActionTexts();
+      renderEliminatedPicker();
+    }
+
+    let html='';
+    for(let i=0;i<5;i++){
+      const done=i<state.roundsDone;
+      const val=votes[i];
+      html+=`<div class="round-row ${done?'done':''}"><div class="round-left"><div class="round-num">${done?'✓':i+1}</div><div><strong>${done?'Раунд завершён':`Раунд ${i+1}`}</strong><small>${done?'Итог зафиксирован':i===state.roundsDone?'Текущий круг':'Следующий круг'}</small></div></div><div class="round-count">${done?'':val+' чел.'}</div></div>`;
+    }
+    $('roundList').innerHTML=html;
+    renderBunkerDiscovery();
+  }
+
+  $('minusOut').addEventListener('click',()=>{
+    state.outCount=Math.max(0, state.outCount-1);
+    renderEliminatedPicker();
+  });
+  $('plusOut').addEventListener('click',()=>{
+    const maxRemovable=Math.max(0, state.alive - state.capacity);
+    state.outCount=Math.min(2, maxRemovable, state.outCount+1);
+    renderEliminatedPicker();
+  });
+
+  $('completeRound').addEventListener('click',()=>{
+    if(state.roundsDone>=5)return;
+    if(!isCurrentRoundDiscoveryDone()){
+      toast('Сначала откройте факт о бункере для этого раунда');
+      $('bunkerDiscoveryPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    if(state.selectedOut.length !== state.outCount){
+      toast(`Выберите игроков для выбывания: ${state.outCount}`);
+      return;
+    }
+    state.selectedOut.forEach(idx=>{ state.outStatus[idx]=true; });
+    const removed=state.selectedOut.length;
+    state.selectedOut=[];
+    syncAliveCount();
+    state.roundsDone++;
+    state.justEliminatedPulse = state.roundsDone < 5;
+
+    const nextPlan=buildVotePlan();
+    const maxNext=Math.max(0, state.alive - state.capacity);
+    state.outCount = state.roundsDone<5 ? clamp(nextPlan[state.roundsDone]||0, 0, Math.min(2, maxNext)) : 0;
+
+    if(state.roundsDone>=5){
+      $('finalChoiceBox').classList.remove('hidden');
+      $('finalSkippedBox').classList.add('hidden');
+      $('finalEventsBox').classList.add('hidden');
+    }
+    renderRounds();
+    toast(removed>0 ? `Выбыло игроков: ${removed}. Начат следующий раунд` : `Круг завершён. Начат следующий раунд`);
+  });
+
+  $('newGame').addEventListener('click',showSetupScreen);
+  $('homeButton').addEventListener('click',()=>{if(confirm('Вернуться на стартовую страницу? Текущая партия будет завершена.'))showSetupScreen()});
+  function restartCurrentGame(){if(confirm('Начать новую партию с теми же настройками? Будет сгенерирован новый сид.')){beginGame(null);}}
+  $('restartButton').addEventListener('click',restartCurrentGame);
+  $('restartFromFinish').addEventListener('click',restartCurrentGame);
+
+  function setTimerSeconds(totalSec){
+    const safe=clamp(Math.floor(totalSec), 0, 180*60+59);
+    const m=Math.floor(safe/60);
+    const s=safe%60;
+    $('timerMinutes').value=String(m);
+    $('timerSeconds').value=String(s);
+    stopTimer();
+    state.timerTotal=Math.max(1, safe);
+    state.timerLeft=safe;
+    updateTimer();
+  }
+  function formatTime(s){const m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+  function updateTimer(){ $('timeDisplay').textContent=formatTime(state.timerLeft);$('timerCaption').textContent=state.timerRunning?'ИДЁТ ВРЕМЯ':(state.timerLeft===0?'ВРЕМЯ ВЫШЛО':'ГОТОВ К СТАРТУ');$('timerFace').classList.toggle('finished',state.timerLeft===0);$('timerStart').textContent=state.timerRunning?'Пауза':(state.timerLeft===0?'Начать заново':'Старт'); }
+  function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null}state.timerRunning=false;updateTimer()}
+  function readTimerInputs(){const m=clamp(parseInt($('timerMinutes').value)||0,0,180),s=clamp(parseInt($('timerSeconds').value)||0,0,59);$('timerMinutes').value=String(m);$('timerSeconds').value=String(s);return m*60+s}
+  function resetTimer(){setTimerSeconds(30)}
+  function beep(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();[0,0.25,0.5].forEach((t)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=740;o.type='sine';g.gain.setValueAtTime(.0001,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.22,ctx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.18);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.2)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+
+  document.querySelectorAll('[data-preset]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      setTimerSeconds(+btn.dataset.preset);
+      toast(`Установлено: ${btn.textContent}`);
+    });
+  });
+
+  $('timerStart').addEventListener('click',()=>{
+    if(state.timerRunning){stopTimer();return}
+    if(state.timerLeft<=0){
+      const inp=readTimerInputs();
+      state.timerLeft=inp>0?inp:30;
+    }
+    state.timerRunning=true;updateTimer();state.timerInterval=setInterval(()=>{state.timerLeft=Math.max(0,state.timerLeft-1);updateTimer();if(state.timerLeft===0){stopTimer();beep();toast('Время вышло!')}},1000);
+  });
+  $('timerReset').addEventListener('click',()=>{resetTimer();toast('Таймер сброшен')});
+  ['timerMinutes','timerSeconds'].forEach(id=>$(id).addEventListener('change',()=>{
+    if(!state.timerRunning){
+      const sec=readTimerInputs();
+      state.timerTotal=Math.max(1,sec);
+      state.timerLeft=sec;
+      updateTimer();
+    }
+  }));
+
+  loadPrefs();
+  applyTheme(prefs.theme);
+  setTimerSeconds(30);
+  setSetupCatastrophe();
+
+  // Автоподхват ?code=... при открытии по ссылке
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const qCode = params.get('code');
+    if (qCode) {
+      const info = decodeRoleFromShortCode(qCode);
+      if (info) {
+        $('soloCodeInput').value = info.code;
+        openPlayerSoloOverlay();
+        renderSoloCharacter(info);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
